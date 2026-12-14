@@ -593,7 +593,15 @@
         .value-list li span { font-size: 0.9rem; }
 
         /* ---------- stack ---------- */
-        .stack-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        /* 7개 그룹: 1행 핵심 3개(각 4칸) + 2행 4개(각 3칸) → 12칸 그리드에서 두 줄 모두 꽉 참 */
+        .stack-panel { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+        .stack-panel > .stack-group { grid-column: span 3; }
+        .stack-panel > .stack-group.core { grid-column: span 4; }
+        @media (max-width: 1100px) {
+            .stack-panel { grid-template-columns: repeat(2, 1fr); }
+            .stack-panel > .stack-group, .stack-panel > .stack-group.core { grid-column: auto; }
+            .stack-panel > .stack-group:last-child { grid-column: 1 / -1; }
+        }
         .stack-note { font-size: 0.8rem; color: var(--faint); margin-top: 18px; }
         .stack-group {
             padding: 28px;
@@ -755,6 +763,7 @@
             .hero-grid { grid-template-columns: 1fr; gap: 40px; }
             .about-layout { grid-template-columns: 1fr; }
             .project-grid, .stack-panel, .project-body { grid-template-columns: 1fr; }
+            .stack-panel > .stack-group:last-child { grid-column: auto; }
             .metric-row { grid-template-columns: repeat(2, 1fr); }
             .bench-row { grid-template-columns: 1fr 70px; }
             .bench-row .bench-label { grid-column: 1 / -1; }
@@ -828,7 +837,7 @@
 
             <aside class="profile-card reveal">
                 <div class="profile-photo">
-                    <img src="profile.jpg?v=20261214" alt="프로필 사진"
+                    <img src="profile.jpg?v=20261214b" alt="프로필 사진"
                          onerror="this.style.display='none';this.parentElement.classList.add('no-img');">
                     <span class="profile-initial">이</span>
                 </div>
@@ -1156,7 +1165,7 @@
                     <h2>Tech Stack</h2>
                 </div>
                 <div class="stack-panel">
-                    <div class="stack-group reveal">
+                    <div class="stack-group core reveal">
                         <h3>Languages</h3>
                         <div class="tech-list">
                             <span class="tech"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" onerror="techFallback(this,'J')"><span class="tech-dot">J</span>Java</span>
@@ -1167,7 +1176,7 @@
                             <span class="tech"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" alt="" onerror="techFallback(this,'D')"><span class="tech-dot">D</span>Dart</span>
                         </div>
                     </div>
-                    <div class="stack-group reveal">
+                    <div class="stack-group core reveal">
                         <h3>Backend</h3>
                         <div class="tech-list">
                             <span class="tech"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" onerror="techFallback(this,'S')"><span class="tech-dot">S</span>Spring Boot</span>
@@ -1179,7 +1188,7 @@
                             <span class="tech"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg" alt="" onerror="techFallback(this,'N')"><span class="tech-dot">N</span>NestJS</span>
                         </div>
                     </div>
-                    <div class="stack-group reveal">
+                    <div class="stack-group core reveal">
                         <h3>Database &amp; Cache</h3>
                         <div class="tech-list">
                             <span class="tech"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" onerror="techFallback(this,'M')"><span class="tech-dot">M</span>MySQL</span>
