@@ -195,11 +195,12 @@
         }
         .hero h1 {
             font-family: var(--font-display);
-            font-size: clamp(2.4rem, 5.4vw, 4.2rem);
-            line-height: 1.08;
+            font-size: clamp(1.7rem, 4.4vw, 3.4rem);
+            line-height: 1.15;
             font-weight: 700;
             letter-spacing: -0.02em;
             margin-bottom: 26px;
+            word-break: keep-all;
         }
         .hero h1 .hl {
             background: linear-gradient(110deg, var(--accent), var(--accent-3) 38%, var(--accent-2) 62%, var(--accent-3), var(--accent));
@@ -581,21 +582,6 @@
 
         .project-links { display: flex; flex-wrap: wrap; gap: 10px; }
 
-        /* ---------- leadership ---------- */
-        .lead-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-        .lead-card {
-            padding: 26px;
-            border-radius: 18px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            transition: transform 0.3s, border-color 0.3s, background 0.3s;
-        }
-        .lead-card:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--surface-strong); }
-        .lead-card .project-tag { margin-bottom: 8px; }
-        .lead-card h3 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 6px; }
-        .lead-period { font-size: 0.8rem; color: var(--accent-2); margin-bottom: 14px; display: block; }
-        .lead-card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 16px; }
-
         /* ---------- value list ---------- */
         .value-list li strong {
             display: block;
@@ -768,7 +754,7 @@
         @media (max-width: 900px) {
             .hero-grid { grid-template-columns: 1fr; gap: 40px; }
             .about-layout { grid-template-columns: 1fr; }
-            .project-grid, .stack-panel, .lead-grid, .project-body { grid-template-columns: 1fr; }
+            .project-grid, .stack-panel, .project-body { grid-template-columns: 1fr; }
             .metric-row { grid-template-columns: repeat(2, 1fr); }
             .bench-row { grid-template-columns: 1fr 70px; }
             .bench-row .bench-label { grid-column: 1 / -1; }
@@ -791,6 +777,7 @@
             .nav-links.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
             .nav-toggle { display: block; }
             .hero { padding: 150px 0 80px; }
+            .hero h1 { font-size: clamp(1.7rem, 7.2vw, 3.4rem); }
         }
         @media (prefers-reduced-motion: reduce) {
             * { animation: none !important; transition: none !important; }
@@ -819,7 +806,6 @@
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#stack">Stack</a>
-            <a href="#leadership">Leadership</a>
             <a href="#history">History</a>
             <a href="#contact">Contact</a>
         </div>
@@ -869,11 +855,11 @@
                     </li>
                     <li>
                         <span class="info-label">Language</span>
-                        <span class="info-value">OPIc AL · 2026.09</span>
+                        <span class="info-value">OPIc AL</span>
                     </li>
                     <li>
                         <span class="info-label">Certificate</span>
-                        <span class="info-value">SQLD · 2026.12</span>
+                        <span class="info-value">SQLD</span>
                     </li>
                     <li>
                         <span class="info-label">Location</span>
@@ -902,13 +888,13 @@
                             지금도 디지털콘텐츠학부를 부전공으로 이어가며, 사용자의 관점과 개발자의 관점을 함께 놓고 서비스를 바라보려 합니다.
                         </p>
                         <p>
-                            지역 문화 아카이빙 서비스 '여기도'에서는 Spring Boot로 여행 기록·리뷰 도메인의 API와 데이터 구조를 설계했고, S3 이미지 저장 구조 개선과 Redis 기반 랭킹을 구현했습니다.
-                            졸업논문에서는 Knowledge Distillation으로 경량화한 감성 분석 모델을 FastAPI로 서빙해 평균 응답 시간을 73.1% 줄였습니다.
-                            기능이 동작하는 것에서 멈추지 않고, 그 구조가 유지보수와 성능, 운영 환경에서도 버틸 수 있는지 확인합니다.
+                            백엔드 개발을 하며 '동작하는 코드'와 '오래 버티는 구조'는 다르다는 것을 배웠습니다.
+                            인프라가 바뀌어도 데이터가 흔들리지 않는 구조, 데이터가 늘어나도 느려지지 않는 조회 방식을 고민했고, AI 모델 역시 정확도뿐 아니라 실제 서비스에서의 응답 속도까지 측정해 판단했습니다.
+                            기능이 동작하는 것에서 멈추지 않고, 그 구조가 유지보수와 성능, 운영 환경에서도 버틸 수 있는지 확인했습니다.
                         </p>
                         <p>
-                            11명 규모의 UMC 팀 프로젝트에서는 PR 기반으로 협업하며 프론트엔드 연동과 QA까지 함께했고, 알고리즘 스터디장과 UMC 스터디 리더로 학습 과정을 이끌었습니다.
-                            웹프로그래밍 수업 조교로 실습 수업을 진행하며, 기술을 다른 사람이 이해할 수 있게 설명하고 문제를 함께 해결하는 방법을 익혔습니다.
+                            좋은 결과물은 혼자보다 함께 만들 때 나온다고 생각합니다.
+                            코드 리뷰로 서로의 기준을 맞춰 가고, 제가 아는 것은 상대의 눈높이에 맞춰 설명하며, 막힌 문제는 함께 풀어 가는 방식으로 일해 왔습니다.
                         </p>
                     </div>
                     <div class="about-card reveal">
@@ -980,97 +966,7 @@
                     </article>
 
                     <article class="project-card reveal">
-                        <p class="project-tag">Project 02 · AI Backend &amp; Model Serving</p>
-                        <h3>졸업논문 — Knowledge Distillation 기반 금융 감성 분석 모델의 경량화와 백엔드 서빙 성능 분석</h3>
-                        <div class="project-meta">
-                            <span>기간<b>2026</b></span>
-                            <span>유형<b>개인 연구 (Graduation Thesis)</b></span>
-                            <span>환경<b>FastAPI · CPU FP32</b></span>
-                        </div>
-                        <p class="project-overview">
-                            경량화한 모델이 실제 서비스 응답 시간에서도 이점이 있는지 확인하기 위해, Teacher·Student 모델을 동일한 FastAPI 엔드포인트로 서빙하고 API 응답 시간을 비교했습니다.
-                            분류 정확도 중심이었던 캡스톤 연구를, 서비스 관점의 응답 시간 분석으로 확장한 개인 연구입니다.
-                        </p>
-                        <div class="project-body">
-                            <div class="pj-block">
-                                <h4>My Contributions</h4>
-                                <ul>
-                                    <li>Teacher(KR-FinBERT)와 Student(KoELECTRA) 모델을 같은 FastAPI 추론 엔드포인트로 서빙</li>
-                                    <li>모델 로딩 시간을 제외하고 CPU FP32 환경에서 100회 반복 측정하는 벤치마크 설계</li>
-                                    <li>파라미터 수, 평균 지연 시간, 속도 개선 배율을 기준으로 경량화 효과 분석</li>
-                                    <li>AI 모델 성능을 서비스 응답 시간·운영 비용 관점에서 해석</li>
-                                </ul>
-                            </div>
-                            <div class="pj-block reveal">
-                                <h4>Results</h4>
-                                <div class="metric-row">
-                                    <div class="metric"><strong>3.72×</strong><span>평균 추론 속도 개선</span></div>
-                                    <div class="metric"><strong>73.1%</strong><span>평균 지연 시간 감소</span></div>
-                                    <div class="metric"><strong>14.12M</strong><span>Student 파라미터 수</span></div>
-                                    <div class="metric"><strong>100회</strong><span>반복 측정</span></div>
-                                </div>
-                                <div class="bench">
-                                    <div class="bench-row">
-                                        <span class="bench-label">Teacher · KR-FinBERT</span>
-                                        <div class="bench-track"><div class="bench-bar" style="--w:100%"></div></div>
-                                        <span class="bench-value">14.461ms</span>
-                                    </div>
-                                    <div class="bench-row">
-                                        <span class="bench-label">Student · KoELECTRA</span>
-                                        <div class="bench-track"><div class="bench-bar good" style="--w:26.9%"></div></div>
-                                        <span class="bench-value">3.889ms</span>
-                                    </div>
-                                </div>
-                                <p class="bench-note">평균 API 응답 시간 · 동일 FastAPI 엔드포인트, CPU FP32, 모델 로딩 시간 제외</p>
-                            </div>
-                        </div>
-                        <div class="project-foot">
-                            <span class="project-stack">Python · FastAPI · PyTorch · Transformers · Knowledge Distillation · Model Serving · Benchmark</span>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal">
-                        <p class="project-tag">Project 03 · NLP &amp; Knowledge Distillation</p>
-                        <h3>Knowledge Distillation 기반 금융 감성 분석 모델 경량화</h3>
-                        <div class="project-meta">
-                            <span>기간<b>2026.03 ~ 2026.06</b></span>
-                            <span>유형<b>캡스톤디자인 팀 프로젝트</b></span>
-                        </div>
-                        <p class="project-overview">
-                            금융 뉴스 감성 분석을 더 빠르고 가볍게 수행하기 위해 Teacher–Student 구조의 Knowledge Distillation을 적용하고, 경량화와 정확도 사이의 균형을 분석한 프로젝트입니다.
-                        </p>
-                        <div class="project-body">
-                            <div class="pj-block">
-                                <h4>My Contributions</h4>
-                                <ul>
-                                    <li>FinBERT 기반 Teacher 모델 후보 평가 및 선정</li>
-                                    <li>Teacher의 Soft Label을 활용한 Student 모델 Knowledge Distillation 학습</li>
-                                    <li>Accuracy·Macro F1 기준 Teacher·Student 모델 비교</li>
-                                    <li>실제 서비스 적용을 고려한 CPU 추론 실험</li>
-                                </ul>
-                            </div>
-                            <div class="pj-block">
-                                <h4>Technical Challenges</h4>
-                                <ul>
-                                    <li><strong>경량화 vs 정확도</strong> — 모델 크기와 추론 시간을 줄이면서 얼마나 정확도를 유지할 수 있는지 Trade-off 분석</li>
-                                    <li><strong>성능 원인 분석</strong> — 기대한 성능이 나오지 않은 실험의 원인을 데이터·학습 조건별로 분석하고 다음 실험에 반영</li>
-                                    <li><strong>연구 확장</strong> — 이 결과를 바탕으로 졸업논문에서 백엔드 서빙 성능 분석으로 이어감</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="project-foot">
-                            <span class="project-stack">Python · PyTorch · Transformers · NLP · Knowledge Distillation · FinBERT · KoELECTRA</span>
-                            <div class="project-links">
-                                <a class="pdf-link" href="docs/CapstoneProject.pdf" target="_blank" rel="noreferrer">
-                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                                    발표 자료 PDF
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal">
-                        <p class="project-tag">Project 04 · Machine Learning &amp; Data Analysis</p>
+                        <p class="project-tag">Project 02 · Machine Learning &amp; Data Analysis</p>
                         <h3>LG Aimers 9기 — 투구 제구 성공 확률 예측</h3>
                         <div class="project-meta">
                             <span>기간<b>2026.06 ~ 2026.09</b></span>
@@ -1118,7 +1014,7 @@
                     </article>
 
                     <article class="project-card reveal">
-                        <p class="project-tag">Project 05 · Embedded AI &amp; System Integration</p>
+                        <p class="project-tag">Project 03 · Embedded AI &amp; System Integration</p>
                         <h3>AI-Based Sleep-Aware Media &amp; Smart Room Control System</h3>
                         <div class="project-meta">
                             <span>기간<b>2026.04 ~ 2026.06 · 이후 고도화 진행 중</b></span>
@@ -1152,11 +1048,101 @@
                                     <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 8.21 23.9c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.08 1.83 2.82 1.3 3.51.99.11-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6.01 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
                                     GitHub <span class="lock">PRIVATE</span>
                                 </a>
-                                <a class="pdf-link" href="docs/IoTproject.pdf" target="_blank" rel="noreferrer">
+                                <a class="pdf-link" href="docs/IoTFinalPresentation.pdf" target="_blank" rel="noreferrer">
                                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                                    중간발표 PDF
+                                    최종발표 PDF
                                 </a>
                             </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <p class="project-tag">Project 04 · NLP &amp; Knowledge Distillation</p>
+                        <h3>Knowledge Distillation 기반 금융 감성 분석 모델 경량화</h3>
+                        <div class="project-meta">
+                            <span>기간<b>2026.03 ~ 2026.06</b></span>
+                            <span>유형<b>캡스톤디자인 팀 프로젝트</b></span>
+                        </div>
+                        <p class="project-overview">
+                            금융 뉴스 감성 분석을 더 빠르고 가볍게 수행하기 위해 Teacher–Student 구조의 Knowledge Distillation을 적용하고, 경량화와 정확도 사이의 균형을 분석한 프로젝트입니다.
+                        </p>
+                        <div class="project-body">
+                            <div class="pj-block">
+                                <h4>My Contributions</h4>
+                                <ul>
+                                    <li>FinBERT 기반 Teacher 모델 후보 평가 및 선정</li>
+                                    <li>Teacher의 Soft Label을 활용한 Student 모델 Knowledge Distillation 학습</li>
+                                    <li>Accuracy·Macro F1 기준 Teacher·Student 모델 비교</li>
+                                    <li>실제 서비스 적용을 고려한 CPU 추론 실험</li>
+                                </ul>
+                            </div>
+                            <div class="pj-block">
+                                <h4>Technical Challenges</h4>
+                                <ul>
+                                    <li><strong>경량화 vs 정확도</strong> — 모델 크기와 추론 시간을 줄이면서 얼마나 정확도를 유지할 수 있는지 Trade-off 분석</li>
+                                    <li><strong>성능 원인 분석</strong> — 기대한 성능이 나오지 않은 실험의 원인을 데이터·학습 조건별로 분석하고 다음 실험에 반영</li>
+                                    <li><strong>연구 확장</strong> — 이 결과를 바탕으로 졸업논문에서 백엔드 서빙 성능 분석으로 이어감</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="project-foot">
+                            <span class="project-stack">Python · PyTorch · Transformers · NLP · Knowledge Distillation · FinBERT · KoELECTRA</span>
+                            <div class="project-links">
+                                <a class="pdf-link" href="docs/CapstoneProject.pdf" target="_blank" rel="noreferrer">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    발표 자료 PDF
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <p class="project-tag">Project 05 · AI Backend &amp; Model Serving</p>
+                        <h3>졸업논문 — Knowledge Distillation 기반 금융 감성 분석 모델의 경량화와 백엔드 서빙 성능 분석</h3>
+                        <div class="project-meta">
+                            <span>기간<b>2026</b></span>
+                            <span>유형<b>개인 연구 (Graduation Thesis)</b></span>
+                            <span>환경<b>FastAPI · CPU FP32</b></span>
+                        </div>
+                        <p class="project-overview">
+                            경량화한 모델이 실제 서비스 응답 시간에서도 이점이 있는지 확인하기 위해, Teacher·Student 모델을 동일한 FastAPI 엔드포인트로 서빙하고 API 응답 시간을 비교했습니다.
+                            분류 정확도 중심이었던 캡스톤 연구를, 서비스 관점의 응답 시간 분석으로 확장한 개인 연구입니다.
+                        </p>
+                        <div class="project-body">
+                            <div class="pj-block">
+                                <h4>My Contributions</h4>
+                                <ul>
+                                    <li>Teacher(KR-FinBERT)와 Student(KoELECTRA) 모델을 같은 FastAPI 추론 엔드포인트로 서빙</li>
+                                    <li>모델 로딩 시간을 제외하고 CPU FP32 환경에서 100회 반복 측정하는 벤치마크 설계</li>
+                                    <li>파라미터 수, 평균 지연 시간, 속도 개선 배율을 기준으로 경량화 효과 분석</li>
+                                    <li>AI 모델 성능을 서비스 응답 시간·운영 비용 관점에서 해석</li>
+                                </ul>
+                            </div>
+                            <div class="pj-block reveal">
+                                <h4>Results</h4>
+                                <div class="metric-row">
+                                    <div class="metric"><strong>3.72×</strong><span>평균 추론 속도 개선</span></div>
+                                    <div class="metric"><strong>73.1%</strong><span>평균 지연 시간 감소</span></div>
+                                    <div class="metric"><strong>14.12M</strong><span>Student 파라미터 수</span></div>
+                                    <div class="metric"><strong>100회</strong><span>반복 측정</span></div>
+                                </div>
+                                <div class="bench">
+                                    <div class="bench-row">
+                                        <span class="bench-label">Teacher · KR-FinBERT</span>
+                                        <div class="bench-track"><div class="bench-bar" style="--w:100%"></div></div>
+                                        <span class="bench-value">14.461ms</span>
+                                    </div>
+                                    <div class="bench-row">
+                                        <span class="bench-label">Student · KoELECTRA</span>
+                                        <div class="bench-track"><div class="bench-bar good" style="--w:26.9%"></div></div>
+                                        <span class="bench-value">3.889ms</span>
+                                    </div>
+                                </div>
+                                <p class="bench-note">평균 API 응답 시간 · 동일 FastAPI 엔드포인트, CPU FP32, 모델 로딩 시간 제외</p>
+                            </div>
+                        </div>
+                        <div class="project-foot">
+                            <span class="project-stack">Python · FastAPI · PyTorch · Transformers · Knowledge Distillation · Model Serving · Benchmark</span>
                         </div>
                     </article>
                 </div>
@@ -1250,67 +1236,10 @@
             </div>
         </section>
 
-        <section class="section" id="leadership">
-            <div class="wrap">
-                <div class="section-heading reveal">
-                    <p class="section-index">04</p>
-                    <h2>Leadership &amp; Activities</h2>
-                </div>
-                <div class="lead-grid">
-                    <article class="lead-card reveal">
-                        <p class="project-tag">Teaching</p>
-                        <h3>웹프로그래밍 수업 조교</h3>
-                        <span class="lead-period">2026.09 ~ 진행 중</span>
-                        <p>
-                            교수님을 보조하는 데 그치지 않고 실습 수업을 직접 진행하며 HTML, CSS, JavaScript, MySQL, React, Node.js를 지도하고 있습니다.
-                            수강생이 막히는 지점을 함께 디버깅하며, 기술을 상대의 눈높이에 맞춰 설명하는 방법을 익히고 있습니다.
-                        </p>
-                        <span class="project-stack">기술 설명 · 실습 지도 · 트러블슈팅</span>
-                    </article>
-                    <article class="lead-card reveal">
-                        <p class="project-tag">Community</p>
-                        <h3>UMC 11기 PE Mobile Part · 스터디 리더</h3>
-                        <span class="lead-period">2026.09 ~ 진행 중</span>
-                        <p>
-                            모바일 풀스택 개발 과정에서 Flutter, NestJS, MySQL로 프론트엔드와 백엔드를 함께 학습하고 있습니다.
-                            스터디 리더로 학습 일정을 관리하고, 새로운 기술을 팀원들과 함께 정리하며 공유합니다.
-                        </p>
-                        <span class="project-stack">Flutter · NestJS · MySQL · 학습 관리</span>
-                    </article>
-                    <article class="lead-card reveal">
-                        <p class="project-tag">Study</p>
-                        <h3>Algorithm Study Lead</h3>
-                        <span class="lead-period">2025.12 ~ 2026.03</span>
-                        <p>
-                            알고리즘 스터디장으로 꾸준한 문제 풀이와 풀이 공유 문화를 운영했습니다.
-                            풀이 과정을 설명하고 기록하며 자료구조·알고리즘 이해와 기술 커뮤니케이션 역량을 길렀습니다.
-                        </p>
-                        <a class="pdf-link" href="https://github.com/yeonie0309/AlgorithmStudy" target="_blank" rel="noreferrer">
-                            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 8.21 23.9c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.08 1.83 2.82 1.3 3.51.99.11-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6.01 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
-                            GitHub 보기
-                        </a>
-                    </article>
-                    <article class="lead-card reveal">
-                        <p class="project-tag">Learning</p>
-                        <h3>Spring Boot Session Project</h3>
-                        <span class="lead-period">2025.10 ~ 2026.04</span>
-                        <p>
-                            Spring Boot의 계층 구조와 요청·응답 흐름을 학습하고 구현했습니다.
-                            이 경험이 이후 여기도 팀 프로젝트에서 백엔드 구조를 설계하는 기반이 되었습니다.
-                        </p>
-                        <a class="pdf-link" href="https://github.com/yeonie0309/SpringSession" target="_blank" rel="noreferrer">
-                            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 8.21 23.9c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.08 1.83 2.82 1.3 3.51.99.11-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6.01 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
-                            GitHub 보기
-                        </a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
         <section class="section" id="history">
             <div class="wrap">
                 <div class="section-heading reveal">
-                    <p class="section-index">05</p>
+                    <p class="section-index">04</p>
                     <h2>My History</h2>
                 </div>
                 <ul class="history-list">
@@ -1352,7 +1281,7 @@
                     </li>
                     <li class="history-item reveal">
                         <span class="history-date">2026.06 ~ 2026.09</span>
-                        <span class="history-title">LG Aimers 9기 — 최종 제출 점수 1137.01</span>
+                        <span class="history-title">LG Aimers 9기</span>
                     </li>
                     <li class="history-item reveal">
                         <span class="history-date">2026.07 ~ 진행 중</span>
@@ -1368,23 +1297,15 @@
                     </li>
                     <li class="history-item reveal">
                         <span class="history-date">2026.09 ~ 진행 중</span>
-                        <span class="history-title">UMC 11기 PE Mobile Part · 모바일 풀스택 개발 과정(Flutter·NestJS·MySQL) · 스터디 리더</span>
+                        <span class="history-title">UMC 11기 Product Engineer Mobile Part 스터디 리더</span>
                     </li>
                     <li class="history-item reveal">
                         <span class="history-date">2026.09 ~ 진행 중</span>
                         <span class="history-title">웹프로그래밍 수업 조교 · 실습 수업 진행</span>
                     </li>
                     <li class="history-item reveal">
-                        <span class="history-date">2026</span>
-                        <span class="history-title">졸업논문 — Knowledge Distillation 기반 금융 감성 분석 모델의 경량화와 백엔드 서빙 성능 분석</span>
-                    </li>
-                    <li class="history-item reveal">
                         <span class="history-date">2026.12.04</span>
                         <span class="history-title">SQLD 자격증 취득</span>
-                    </li>
-                    <li class="history-item reveal">
-                        <span class="history-date">2027.02</span>
-                        <span class="history-title">한국외국어대학교 컴퓨터공학부 졸업 예정 (부전공 디지털콘텐츠학부)</span>
                     </li>
                 </ul>
             </div>
@@ -1393,11 +1314,15 @@
         <section class="section" id="contact">
             <div class="wrap">
                 <div class="section-heading reveal">
-                    <p class="section-index">06</p>
+                    <p class="section-index">05</p>
                     <h2>Contact</h2>
                 </div>
                 <div class="contact-card reveal">
                     <div class="contact-list">
+                        <a href="tel:010-8799-7754" aria-label="전화번호 010-8799-7754">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.91.33 1.8.63 2.65a2 2 0 0 1-.45 2.11L8.09 9.69a16 16 0 0 0 6.22 6.22l1.21-1.2a2 2 0 0 1 2.11-.45c.85.3 1.74.51 2.65.63A2 2 0 0 1 22 16.92z"/></svg>
+                            <span>010-8799-7754</span>
+                        </a>
                         <a href="mailto:llieeynn137@gmail.com" aria-label="메일 llieeynn137@gmail.com">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                             <span>llieeynn137@gmail.com</span>
@@ -1413,7 +1338,6 @@
 
         <footer class="footer wrap">
             <div class="brand">GAYEON LEE</div>
-            <span>© 2026 Gayeon Lee. Designed &amp; built with care.</span>
         </footer>
     </main>
 </div>
