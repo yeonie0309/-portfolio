@@ -31,7 +31,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         html { scroll-behavior: smooth; }
-        .project-card[id] { scroll-margin-top: 100px; }
 
         body {
             font-family: var(--font-body);
@@ -158,12 +157,6 @@
             transition: color 0.25s, background 0.25s;
         }
         .nav-links a:hover { color: var(--text); background: var(--surface-strong); }
-        .nav-links a.nav-reply {
-            color: var(--text);
-            border: 1px solid rgba(255,93,143,0.45);
-            background: linear-gradient(110deg, rgba(255,93,143,0.14), rgba(124,92,255,0.12));
-        }
-        .nav-links a.nav-reply:hover { border-color: var(--accent-3); }
 
         .nav-toggle { display: none; background: none; border: none; color: var(--text); cursor: pointer; }
 
@@ -824,7 +817,6 @@
             <a href="#stack">Stack</a>
             <a href="#history">History</a>
             <a href="#contact">Contact</a>
-            <a class="nav-reply" href="reply.html">For Reply</a>
         </div>
     </nav>
 
@@ -934,7 +926,7 @@
                     <h2>Featured Projects</h2>
                 </div>
                 <div class="project-grid detailed">
-                    <article class="project-card reveal" id="project-yeogido">
+                    <article class="project-card reveal">
                         <p class="project-tag">Project 01 · Backend Engineering</p>
                         <h3>여기도 — 지도 기반 로컬 문화 아카이빙 서비스</h3>
                         <div class="project-meta">
@@ -982,7 +974,7 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" id="project-lg">
+                    <article class="project-card reveal">
                         <p class="project-tag">Project 02 · Machine Learning &amp; Data Analysis</p>
                         <h3>LG Aimers 9기 — 투구 제구 성공 확률 예측</h3>
                         <div class="project-meta">
@@ -1030,7 +1022,7 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" id="project-iot">
+                    <article class="project-card reveal">
                         <p class="project-tag">Project 03 · Embedded AI &amp; System Integration</p>
                         <h3>AI-Based Sleep-Aware Media &amp; Smart Room Control System</h3>
                         <div class="project-meta">
@@ -1073,7 +1065,7 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" id="project-capstone">
+                    <article class="project-card reveal">
                         <p class="project-tag">Project 04 · NLP &amp; Knowledge Distillation</p>
                         <h3>Knowledge Distillation 기반 금융 감성 분석 모델 경량화</h3>
                         <div class="project-meta">
@@ -1113,7 +1105,7 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" id="project-thesis">
+                    <article class="project-card reveal">
                         <p class="project-tag">Project 05 · AI Backend &amp; Model Serving</p>
                         <h3>졸업논문 — Knowledge Distillation 기반 금융 감성 분석 모델의 경량화와 백엔드 서빙 성능 분석</h3>
                         <div class="project-meta">
@@ -1382,16 +1374,6 @@
         }
         document.addEventListener("scroll", onScroll, { passive: true });
         onScroll();
-
-        // ----- 다른 페이지(For Reply)에서 #프로젝트로 들어왔을 때 위치 보정 -----
-        if (location.hash.length > 1) {
-            if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-            var jumpToHash = function () {
-                var target = document.getElementById(location.hash.slice(1));
-                if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
-            };
-            window.addEventListener("load", function () { setTimeout(jumpToHash, 150); });
-        }
 
         // ----- mobile nav -----
         var toggle = document.getElementById("navToggle");
