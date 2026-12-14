@@ -755,6 +755,7 @@
         .footer .brand { font-size: 0.9rem; }
 
         /* ---------- For 한 끼 뚝딱 (지원 전용 섹션) ---------- */
+        .hk-section p, .hk-section li { word-break: keep-all; }
         .hk-section { --hk: #ff8a6b; --hk-soft: rgba(255, 138, 107, 0.12); --hk-line: rgba(255, 138, 107, 0.38); --hk-cream: #ffe9df; }
         .hk-section .section-index { color: var(--hk); }
         .hk-intro {
@@ -902,7 +903,7 @@
             border-left: 3px solid var(--hk);
             background: linear-gradient(100deg, rgba(255,138,107,0.12), rgba(255,255,255,0.02));
         }
-        .hk-closing-main { font-size: 1.06rem; color: #f2e9e5; margin-bottom: 10px; }
+        .hk-closing-main { font-size: 1.06rem; color: #f2e9e5; }
         .hk-closing-sub { font-size: 0.86rem; color: var(--muted); }
 
         @media (max-width: 900px) {
@@ -916,6 +917,9 @@
             .hk-bring li, .hk-bring li:nth-child(odd), .hk-bring li:nth-child(even) { padding: 18px 0; border-right: none; }
             .hk-closing { padding: 24px 20px; }
         }
+
+        /* 줄 끝에 한두 글자만 남지 않도록 */
+        p, li, .history-title { text-wrap: pretty; }
 
         /* ---------- reveal animation ---------- */
         .reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -1590,7 +1594,7 @@
                     <li class="reveal">
                         <strong>먼저 이야기하는 팀원</strong>
                         <p>기획 의도가 궁금하거나 구현이 어려운 부분은 혼자 판단하지 않고, 대안과 함께 빨리 공유합니다.</p>
-                        <span>11명 팀 프로젝트 · PR 협업</span>
+                        <span>다수의 팀 프로젝트 · PR 협업</span>
                     </li>
                     <li class="reveal">
                         <strong>배워서 해결하는 팀원</strong>
@@ -1610,7 +1614,6 @@
                         백엔드에서 쌓은 경험과 UMC 11기에서 넓혀 가고 있는 모바일 풀스택 역량으로, 한 끼 뚝딱이 실제 동네에서 쓰이는 서비스가 되는 과정에 함께하고 싶습니다.
                         기획부터 구현까지 흐름 전체를 팀과 같이 고민하고, 맡은 역할은 끝까지 책임지겠습니다.
                     </p>
-                    <p class="hk-closing-sub">기획안의 '함께하는 방식' — 24시간 안에 답장, 작업이 끝나면 바로 공유, 지연은 2일 전에 — 도 그대로 지키겠습니다.</p>
                 </div>
             </div>
         </section>
@@ -1647,6 +1650,25 @@
 </div>
 
 <script>
+    // 문단 마지막 줄에 한 단어만 남지 않도록 끝 두 단어를 붙여 둔다
+    (function keepLastWordsTogether() {
+        document.querySelectorAll('section p, section li, .hero-text').forEach(el => {
+            const last = el.lastChild;
+            if (!last || last.nodeType !== Node.TEXT_NODE) return;
+            if (getComputedStyle(el).display.includes('flex')) return;
+            const text = last.textContent.replace(/\s+$/, '');
+            const words = text.split(/\s+/);
+            if (words.length < 3) return;
+            const tail = words.slice(-2).join(' ');
+            if (tail.length > 18) return;
+            const span = document.createElement('keep-words');
+            span.style.whiteSpace = 'nowrap';
+            span.textContent = tail;
+            last.textContent = text.slice(0, text.length - tail.length);
+            el.appendChild(span);
+        });
+    })();
+
     // 기술 로고 CDN 로딩 실패 시 모노그램 점으로 대체
     function techFallback(img, letter) {
         img.style.display = "none";
