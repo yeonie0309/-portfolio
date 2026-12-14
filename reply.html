@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>For Reply — Gayeon Lee</title>
+    <meta name="description" content="UMC 11기 Reply 백엔드 개발자 지원 페이지 · 이가연">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06060a;
+            --bg-soft: #0c0c14;
+            --surface: rgba(255, 255, 255, 0.035);
+            --surface-strong: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text: #f3f3f7;
+            --muted: #9a9aae;
+            --faint: #62627a;
+            --accent: #7c5cff;
+            --accent-2: #19e3c0;
+            --accent-3: #ff5d8f;
+            --font-display: "Space Grotesk", "Noto Sans KR", sans-serif;
+            --font-body: "Noto Sans KR", "Space Grotesk", sans-serif;
+            --maxw: 1180px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+
+        /* ---------- ambient background (기존 포트폴리오와 동일) ---------- */
+        .bg-fx { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.55; will-change: transform; }
+        .orb.a { width: 520px; height: 520px; top: -140px; left: -120px; background: radial-gradient(circle, #ff5d8f, transparent 70%); animation: float1 18s ease-in-out infinite; }
+        .orb.b { width: 460px; height: 460px; top: 30%; right: -160px; background: radial-gradient(circle, #7c5cff, transparent 70%); animation: float2 22s ease-in-out infinite; }
+        .orb.c { width: 420px; height: 420px; bottom: -160px; left: 30%; background: radial-gradient(circle, #19e3c0, transparent 70%); animation: float3 26s ease-in-out infinite; }
+        @keyframes float1 { 50% { transform: translate(80px, 60px) scale(1.1); } }
+        @keyframes float2 { 50% { transform: translate(-70px, 50px) scale(1.15); } }
+        @keyframes float3 { 50% { transform: translate(60px, -50px) scale(1.05); } }
+        .bg-grid {
+            position: fixed; inset: 0; z-index: -1;
+            background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+            pointer-events: none;
+        }
+        .noise {
+            position: fixed; inset: 0; z-index: -1; opacity: 0.04; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        .cursor-glow {
+            position: fixed; width: 360px; height: 360px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,93,143,0.14), transparent 65%);
+            transform: translate(-50%, -50%); pointer-events: none; z-index: 0;
+            transition: opacity 0.4s; opacity: 0;
+        }
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+            background: linear-gradient(90deg, var(--accent-3), var(--accent), var(--accent-2));
+            z-index: 100; box-shadow: 0 0 12px rgba(255,93,143,0.6);
+        }
+        .page-shell { position: relative; z-index: 1; }
+        .wrap { width: min(100% - 48px, var(--maxw)); margin: 0 auto; }
+
+        /* ---------- nav ---------- */
+        .topbar {
+            position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+            width: min(100% - 40px, var(--maxw));
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 12px 22px;
+            background: rgba(10, 10, 16, 0.55);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: 16px; z-index: 90;
+            transition: box-shadow 0.4s, border-color 0.4s, background 0.4s;
+        }
+        .topbar.scrolled { box-shadow: 0 10px 40px rgba(0,0,0,0.5); border-color: var(--border-strong); background: rgba(10, 10, 16, 0.78); }
+        .brand-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand {
+            font-family: var(--font-display); font-weight: 700; letter-spacing: 0.18em; font-size: 1.05rem;
+            background: linear-gradient(90deg, var(--text), var(--accent-2));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .for-badge {
+            font-family: var(--font-display); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em;
+            color: #0a0a12; padding: 3px 9px; border-radius: 999px;
+            background: linear-gradient(110deg, var(--accent-3), var(--accent));
+        }
+        .nav-links { display: flex; gap: 4px; align-items: center; }
+        .nav-links a {
+            color: var(--muted); text-decoration: none; font-size: 0.86rem; font-weight: 500;
+            padding: 8px 12px; border-radius: 10px; transition: color 0.25s, background 0.25s;
+        }
+        .nav-links a:hover { color: var(--text); background: var(--surface-strong); }
+        .nav-links a.back { color: var(--text); border: 1px solid var(--border-strong); margin-right: 6px; }
+        .nav-toggle { display: none; background: none; border: none; color: var(--text); cursor: pointer; }
+
+        /* ---------- common ---------- */
+        .section { padding: 88px 0; }
+        .section-heading { display: flex; align-items: baseline; gap: 18px; margin-bottom: 16px; }
+        .section-index { font-family: var(--font-display); font-size: 0.95rem; color: var(--accent-3); letter-spacing: 0.2em; }
+        .section-heading h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 700; letter-spacing: -0.01em; }
+        .section-heading::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-strong), transparent); }
+        .section-lead { color: var(--muted); max-width: 760px; margin-bottom: 40px; font-size: 1.02rem; }
+        .section-lead strong { color: var(--text); font-weight: 500; }
+        .tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.06em;
+            padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--muted);
+            background: rgba(0,0,0,0.2); white-space: nowrap;
+        }
+        .tag.plan { color: #c7bcff; border-color: rgba(124,92,255,0.5); }
+        .tag.prop { color: var(--accent-2); border-color: rgba(25,227,192,0.45); border-style: dashed; }
+        .tag.mvp { color: #ffc1d3; border-color: rgba(255,93,143,0.5); }
+        .button {
+            display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+            font-weight: 600; font-size: 0.95rem; padding: 14px 24px; border-radius: 12px;
+            transition: transform 0.25s, box-shadow 0.25s, background 0.25s, border-color 0.25s;
+        }
+        .button.primary { color: #0a0a12; background: linear-gradient(110deg, var(--accent-3), var(--accent)); box-shadow: 0 10px 30px rgba(255,93,143,0.3); }
+        .button.primary:hover { transform: translateY(-3px); box-shadow: 0 16px 44px rgba(255,93,143,0.45); }
+        .button.secondary { color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); }
+        .button.secondary:hover { transform: translateY(-3px); border-color: var(--accent-3); background: var(--surface-strong); }
+        .button svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+        /* ---------- hero ---------- */
+        .hero { padding: 180px 0 90px; }
+        .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-family: var(--font-display); font-size: 0.76rem; letter-spacing: 0.24em; color: var(--accent-3);
+            text-transform: uppercase; padding: 7px 16px; border: 1px solid rgba(255,93,143,0.35); border-radius: 999px;
+            background: rgba(255,93,143,0.06); margin-bottom: 26px;
+        }
+        .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 10px var(--accent-3); animation: pulse 2s infinite; flex-shrink: 0; }
+        @keyframes pulse { 50% { opacity: 0.3; } }
+        .hero h1 { font-family: var(--font-display); font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 18px; }
+        .hero h1 .hl {
+            background: linear-gradient(110deg, var(--accent-3), var(--accent) 45%, var(--accent-2), var(--accent-3));
+            background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+            animation: titleFlow 6.2s ease-in-out infinite;
+        }
+        @keyframes titleFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .applicant { font-size: 1rem; color: var(--muted); margin-bottom: 22px; }
+        .applicant strong { color: var(--text); font-weight: 600; }
+        .hero-text { color: #c9c9d8; font-size: 1.06rem; max-width: 560px; margin-bottom: 28px; }
+        .core-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+        .core-chip {
+            display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 12px;
+            border: 1px solid var(--border-strong); background: var(--surface); min-width: 150px;
+        }
+        .core-chip b { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; }
+        .core-chip span { font-size: 0.78rem; color: var(--muted); }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        .glance {
+            position: relative; padding: 28px; border-radius: 22px;
+            background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+            border: 1px solid var(--border); box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+        }
+        .glance::before {
+            content: ""; position: absolute; inset: 0; border-radius: 22px; padding: 1px;
+            background: linear-gradient(160deg, var(--accent-3), transparent 40%, var(--accent));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.55; pointer-events: none;
+        }
+        .glance-title { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.22em; color: var(--faint); text-transform: uppercase; margin-bottom: 16px; }
+        .glance-row { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--border); font-size: 0.92rem; }
+        .glance-row:last-of-type { border-bottom: none; }
+        .glance-row dt { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-3); padding-top: 2px; }
+        .glance-row dd { color: #d6d6e2; }
+        .glance-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+        .stat { padding: 12px; border-radius: 12px; background: rgba(0,0,0,0.25); border: 1px solid var(--border); }
+        .stat strong {
+            display: block; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2;
+            background: linear-gradient(110deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .stat span { font-size: 0.72rem; color: var(--muted); line-height: 1.4; display: block; margin-top: 4px; }
+
+        /* ---------- why reply ---------- */
+        .reason-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        .reason {
+            position: relative; padding: 26px 26px 24px; border-radius: 18px;
+            background: var(--surface); border: 1px solid var(--border);
+            transition: transform 0.3s, border-color 0.3s, background 0.3s;
+        }
+        .reason:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--surface-strong); }
+        .reason-no { font-family: var(--font-display); font-size: 0.8rem; color: var(--accent-3); letter-spacing: 0.18em; margin-bottom: 10px; }
+        .reason h3 { font-size: 1.14rem; font-weight: 700; margin-bottom: 14px; line-height: 1.4; }
+        .reason .saw { font-size: 0.86rem; color: var(--muted); padding: 10px 12px; border-left: 2px solid var(--accent); background: rgba(124,92,255,0.07); border-radius: 0 8px 8px 0; margin-bottom: 12px; }
+        .reason .saw b { color: #c7bcff; font-weight: 500; font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.14em; display: block; margin-bottom: 2px; }
+        .reason p { color: #c9c9d8; font-size: 0.94rem; }
+        .why-close {
+            margin-top: 22px; padding: 24px 28px; border-radius: 18px;
+            background: linear-gradient(120deg, rgba(255,93,143,0.12), rgba(124,92,255,0.1));
+            border: 1px solid rgba(255,93,143,0.28); font-size: 1.04rem; color: #ecebf5;
+        }
+
+        /* ---------- understanding ---------- */
+        .flow-strip { display: flex; align-items: stretch; gap: 0; margin-bottom: 26px; overflow: hidden; border-radius: 14px; border: 1px solid var(--border); }
+        .flow-step { flex: 1; padding: 14px 14px; background: var(--surface); font-size: 0.84rem; color: var(--muted); position: relative; }
+        .flow-step + .flow-step { border-left: 1px solid var(--border); }
+        .flow-step b { display: block; color: var(--text); font-weight: 500; font-size: 0.9rem; }
+        .flow-step em { font-style: normal; font-family: var(--font-display); color: var(--accent-3); font-size: 0.72rem; letter-spacing: 0.14em; }
+        .understand-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .u-card {
+            display: flex; flex-direction: column; padding: 24px 22px; border-radius: 18px;
+            background: linear-gradient(170deg, var(--surface-strong), transparent 70%); border: 1px solid var(--border);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .u-card:hover { transform: translateY(-5px); border-color: var(--accent-3); }
+        .u-icon {
+            width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px;
+            background: linear-gradient(140deg, rgba(255,93,143,0.25), rgba(124,92,255,0.25)); border: 1px solid var(--border-strong);
+        }
+        .u-icon svg { width: 22px; height: 22px; color: var(--text); }
+        .u-card h3 { font-family: var(--font-display); font-size: 1.08rem; margin-bottom: 8px; }
+        .u-card .what { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+        .u-card .means { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--border-strong); font-size: 0.88rem; color: #d6d6e2; }
+        .u-card .means b { display: block; font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.16em; color: var(--accent-2); margin-bottom: 4px; font-weight: 600; }
+
+        /* ---------- why me ---------- */
+        .fit-list { display: flex; flex-direction: column; gap: 20px; }
+        .fit {
+            position: relative; padding: 28px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
+            overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .fit::after {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--accent-3), var(--accent), var(--accent-2));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.45s;
+        }
+        .fit:hover { border-color: var(--border-strong); box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+        .fit:hover::after { transform: scaleX(1); }
+        .fit.major { background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015)); }
+        .fit-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+        .fit-kicker { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+        .fit h3 { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.3; }
+        .fit-link {
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none;
+            font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: var(--text);
+            padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-strong);
+            background: linear-gradient(110deg, rgba(124,92,255,0.18), rgba(25,227,192,0.12));
+            transition: transform 0.25s, border-color 0.25s;
+        }
+        .fit-link:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .fit-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+        .fit-col { padding: 18px 18px; background: rgba(0,0,0,0.18); }
+        .fit-col + .fit-col { border-left: 1px solid var(--border); }
+        .fit-col h4 { font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .fit-col h4 i { font-style: normal; width: 20px; height: 20px; border-radius: 6px; display: inline-grid; place-items: center; font-size: 0.7rem; color: #0a0a12; }
+        .fit-col.exp h4 { color: #c7bcff; } .fit-col.exp h4 i { background: var(--accent); }
+        .fit-col.con h4 { color: #ffc1d3; } .fit-col.con h4 i { background: var(--accent-3); }
+        .fit-col.do h4 { color: var(--accent-2); } .fit-col.do h4 i { background: var(--accent-2); }
+        .fit-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+        .fit-col li { position: relative; padding-left: 14px; font-size: 0.88rem; color: #c9c9d8; }
+        .fit-col li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 5px; height: 5px; border-radius: 50%; background: var(--faint); }
+        .fit-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+        .fit-stack span { font-family: var(--font-display); font-size: 0.74rem; color: var(--accent-2); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: rgba(0,0,0,0.25); }
+
+        .viz { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-bottom: 18px; align-items: center; }
+        .metric-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .metric { padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: rgba(0,0,0,0.22); }
+        .metric strong {
+            display: block; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2;
+            background: linear-gradient(110deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .metric span { font-size: 0.76rem; color: var(--muted); }
+        .bench { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 14px; border: 1px solid var(--border); background: rgba(0,0,0,0.22); }
+        .bench-title { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+        .bench-row { display: grid; grid-template-columns: 140px 1fr 74px; gap: 12px; align-items: center; font-size: 0.84rem; }
+        .bench-label { color: var(--muted); }
+        .bench-track { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+        .bench-bar { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-3)); transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+        .bench-bar.good { background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+        .reveal.in .bench-bar { width: var(--w); }
+        .bench-value { font-family: var(--font-display); text-align: right; color: var(--text); }
+        .bench-note { font-size: 0.74rem; color: var(--faint); }
+        .honest { margin-top: 14px; font-size: 0.82rem; color: var(--muted); padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--border-strong); }
+
+        .minor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .fit.minor h3 { font-size: 1.12rem; }
+        .fit.minor .mini-block + .mini-block { margin-top: 12px; }
+        .mini-block h4 { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 4px; }
+        .mini-block.exp h4 { color: #c7bcff; } .mini-block.con h4 { color: #ffc1d3; } .mini-block.do h4 { color: var(--accent-2); }
+        .mini-block p { font-size: 0.88rem; color: #c9c9d8; }
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 16px; }
+        .step-pt { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.22); text-align: center; position: relative; }
+        .step-pt strong { display: block; font-family: var(--font-display); font-size: 1rem; }
+        .step-pt span { font-size: 0.7rem; color: var(--faint); }
+        .step-pt.final { border-color: rgba(25,227,192,0.5); }
+        .step-pt.final strong { color: var(--accent-2); }
+        .step-pt em { position: absolute; top: -9px; right: 8px; font-style: normal; font-family: var(--font-display); font-size: 0.66rem; color: var(--accent-3); background: var(--bg-soft); padding: 0 5px; border-radius: 6px; }
+
+        /* ---------- architecture ---------- */
+        .sub-title { font-family: var(--font-display); font-size: 1.25rem; margin: 6px 0 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .sub-lead { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; max-width: 820px; }
+        .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+        .arch { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px; padding: 24px; border-radius: 22px; border: 1px solid var(--border); background: rgba(10,10,16,0.55); }
+        .arch-main { display: flex; flex-direction: column; }
+        .node {
+            position: relative; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(124,92,255,0.45);
+            background: linear-gradient(150deg, rgba(124,92,255,0.12), rgba(255,255,255,0.02));
+        }
+        .node.prop { border: 1px dashed rgba(25,227,192,0.6); background: rgba(25,227,192,0.05); }
+        .node.ext { border-color: rgba(255,93,143,0.5); background: linear-gradient(150deg, rgba(255,93,143,0.12), rgba(255,255,255,0.02)); }
+        .node-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+        .node-name { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; display: flex; align-items: center; gap: 10px; }
+        .node-name .n { font-size: 0.7rem; width: 22px; height: 22px; border-radius: 7px; display: inline-grid; place-items: center; background: rgba(255,255,255,0.08); color: var(--muted); flex-shrink: 0; }
+        .node p { font-size: 0.84rem; color: var(--muted); }
+        .node .add { display: block; margin-top: 6px; font-size: 0.8rem; color: var(--accent-2); }
+        .node .add::before { content: "+ 제안 · "; font-family: var(--font-display); }
+        .client-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 4px; }
+        .client-chips span { font-family: var(--font-display); font-size: 0.78rem; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-strong); }
+        .client-chips i { font-style: normal; color: var(--faint); font-size: 0.8rem; }
+        .backend-box { position: relative; padding: 30px 14px 14px; border-radius: 18px; border: 1px solid var(--border-strong); background: rgba(255,255,255,0.02); }
+        .backend-box > .box-label { position: absolute; top: 9px; left: 14px; font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.18em; color: var(--faint); text-transform: uppercase; }
+        .arrow { display: flex; align-items: center; gap: 10px; padding: 4px 0 4px 22px; min-height: 30px; }
+        .arrow::before { content: ""; width: 2px; align-self: stretch; min-height: 22px; background: linear-gradient(var(--accent), var(--accent-3)); position: relative; }
+        .arrow span { font-size: 0.74rem; color: var(--faint); font-family: var(--font-display); }
+        .arrow.down::after { content: ""; position: absolute; }
+        .arrow-wrap { position: relative; }
+        .arrow-wrap .arrow { position: relative; }
+        .arrow .tip { position: absolute; left: 18px; bottom: 0; width: 10px; height: 10px; border-right: 2px solid var(--accent-3); border-bottom: 2px solid var(--accent-3); transform: rotate(45deg); }
+        .fallback {
+            margin-top: 14px; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px;
+            border: 1px solid rgba(255,93,143,0.4); background: rgba(255,93,143,0.06); font-size: 0.84rem; color: #e9d5dc;
+        }
+        .fallback b { font-family: var(--font-display); color: var(--accent-3); white-space: nowrap; font-size: 0.78rem; letter-spacing: 0.08em; padding-top: 1px; }
+        .return { margin-top: 10px; font-size: 0.82rem; color: var(--muted); text-align: center; }
+        .arch-side { display: flex; flex-direction: column; gap: 12px; position: relative; }
+        .side-label { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.18em; color: var(--faint); text-transform: uppercase; }
+        .side-node { position: relative; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(124,92,255,0.4); background: rgba(124,92,255,0.06); }
+        .side-node.prop { border: 1px dashed rgba(25,227,192,0.55); background: rgba(25,227,192,0.04); }
+        .side-node::before { content: ""; position: absolute; left: -23px; top: 50%; width: 22px; border-top: 1px dashed var(--border-strong); }
+        .side-node .node-top { margin-bottom: 2px; }
+        .side-node b { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; }
+        .side-node p { font-size: 0.8rem; color: var(--muted); }
+        .arch-note { margin-top: 14px; font-size: 0.84rem; color: var(--muted); }
+        .arch-note strong { color: var(--text); font-weight: 500; }
+
+        /* contribution accordion */
+        .contrib { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; align-items: start; }
+        details.c-item { border-radius: 16px; border: 1px solid var(--border); background: var(--surface); transition: border-color 0.3s, background 0.3s; }
+        details.c-item[open] { border-color: var(--border-strong); background: var(--surface-strong); }
+        details.c-item summary { list-style: none; cursor: pointer; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: start; }
+        details.c-item summary::-webkit-details-marker { display: none; }
+        .c-no { font-family: var(--font-display); font-size: 0.78rem; color: var(--accent-3); padding-top: 3px; }
+        .c-title b { display: block; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; }
+        .c-title span { display: block; font-size: 0.86rem; color: var(--muted); margin-top: 3px; }
+        .c-title .c-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+        .c-title .c-tags .tag { display: inline-flex; margin-top: 0; color: var(--muted); }
+        .c-title .c-tags .tag.mvp { color: #ffc1d3; }
+        .chev { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border-strong); display: grid; place-items: center; transition: transform 0.3s; color: var(--muted); font-size: 0.8rem; }
+        details[open] .chev { transform: rotate(180deg); }
+        .c-body { padding: 0 20px 20px 52px; }
+        .c-body h5 { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); margin: 10px 0 6px; }
+        .c-body h5.problem { color: #ffc1d3; }
+        .c-body p, .c-body li { font-size: 0.88rem; color: #c9c9d8; }
+        .c-body ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+        .c-body li { position: relative; padding-left: 14px; }
+        .c-body li::before { content: "→"; position: absolute; left: 0; color: var(--accent-2); font-size: 0.78rem; }
+        .priority-note {
+            margin-top: 18px; padding: 18px 22px; border-radius: 16px; border: 1px solid var(--border-strong);
+            background: linear-gradient(120deg, rgba(124,92,255,0.1), rgba(25,227,192,0.06)); font-size: 0.94rem; color: #dcdcea;
+        }
+
+        /* plan timeline */
+        .plan-line { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 18px; position: relative; }
+        .plan-line::before { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 2px; background: linear-gradient(90deg, var(--accent-3), var(--accent), var(--accent-2)); opacity: 0.6; }
+        .pl-step { position: relative; padding: 36px 14px 0 0; }
+        .pl-step::before { content: ""; position: absolute; top: 8px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent-3); box-shadow: 0 0 12px rgba(255,93,143,0.5); }
+        .pl-step b { display: block; font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.12em; color: var(--accent-3); text-transform: uppercase; }
+        .pl-step strong { display: block; font-size: 0.98rem; margin: 4px 0 6px; }
+        .pl-step p { font-size: 0.84rem; color: var(--muted); }
+
+        /* ---------- how i work ---------- */
+        .work-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+        .work-row { display: grid; grid-template-columns: 240px 1fr 1.1fr; gap: 24px; padding: 22px 4px; border-bottom: 1px solid var(--border); transition: background 0.3s; }
+        .work-row:hover { background: rgba(255,255,255,0.02); }
+        .work-key b { display: block; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+        .work-key span { font-size: 0.78rem; color: var(--accent-3); font-family: var(--font-display); letter-spacing: 0.1em; }
+        .work-claim { color: #d6d6e2; font-size: 0.94rem; }
+        .work-proof { font-size: 0.86rem; color: var(--muted); padding-left: 16px; border-left: 2px solid var(--border-strong); }
+        .work-proof b { display: block; font-family: var(--font-display); font-size: 0.68rem; letter-spacing: 0.16em; color: var(--accent-2); margin-bottom: 3px; font-weight: 600; }
+
+        /* ---------- closing ---------- */
+        .closing {
+            padding: 56px 48px; border-radius: 26px; text-align: center;
+            background: linear-gradient(150deg, rgba(255,93,143,0.14), rgba(124,92,255,0.12) 55%, rgba(25,227,192,0.06));
+            border: 1px solid rgba(255,93,143,0.28);
+        }
+        .closing h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 20px; letter-spacing: -0.01em; }
+        .closing p { color: #e2e0f0; max-width: 680px; margin: 0 auto 14px; font-size: 1.02rem; }
+        .closing .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+
+        .footer { padding: 40px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; color: var(--faint); font-size: 0.82rem; margin-top: 60px; }
+        .footer a { color: var(--muted); text-decoration: none; }
+        .footer a:hover { color: var(--text); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.in { opacity: 1; transform: none; }
+
+        /* ---------- responsive ---------- */
+        @media (max-width: 1100px) {
+            .understand-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links a { padding: 8px 9px; font-size: 0.82rem; }
+        }
+        @media (max-width: 980px) {
+            .nav-links {
+                position: fixed; top: 78px; left: 50%; transform: translateX(-50%) translateY(-12px);
+                width: min(100% - 40px, var(--maxw)); flex-direction: column; align-items: stretch; padding: 12px;
+                background: rgba(10,10,16,0.94); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 16px;
+                opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s;
+            }
+            .nav-links.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+            .nav-links a.back { margin: 0 0 6px; text-align: center; }
+            .nav-toggle { display: block; }
+        }
+        @media (max-width: 900px) {
+            .hero { padding: 140px 0 70px; }
+            .hero-grid, .reason-list, .arch, .viz, .minor-grid, .contrib { grid-template-columns: 1fr; }
+            .fit-cols { grid-template-columns: 1fr; }
+            .fit-col + .fit-col { border-left: none; border-top: 1px solid var(--border); }
+            .work-row { grid-template-columns: 1fr; gap: 8px; }
+            .plan-line { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+            .plan-line::before { display: none; }
+            .side-node::before { display: none; }
+            .flow-strip { flex-direction: column; }
+            .flow-step + .flow-step { border-left: none; border-top: 1px solid var(--border); }
+            .section { padding: 70px 0; }
+        }
+        @media (max-width: 600px) {
+            .wrap { width: min(100% - 32px, var(--maxw)); }
+            .understand-grid { grid-template-columns: 1fr; }
+            .glance-stats { grid-template-columns: 1fr 1fr 1fr; }
+            .stat strong { font-size: 1.05rem; }
+            .glance-row { grid-template-columns: 1fr; gap: 2px; }
+            .bench-row { grid-template-columns: 1fr 66px; }
+            .bench-row .bench-label { grid-column: 1 / -1; }
+            .steps { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+            .plan-line { grid-template-columns: 1fr; }
+            .c-body { padding: 0 18px 18px 18px; }
+            details.c-item summary { grid-template-columns: 1fr auto; }
+            .c-no { grid-column: 1 / -1; }
+            .closing { padding: 40px 22px; }
+            .arch { padding: 16px; }
+            .core-chip { flex: 1 1 100%; }
+            .fit { padding: 22px 18px; }
+            .section-heading { flex-wrap: wrap; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1; transform: none; }
+            .bench-bar { width: var(--w); }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-fx"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span></div>
+<div class="bg-grid"></div>
+<div class="noise"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="page-shell">
+    <nav class="topbar" id="topbar">
+        <a class="brand-wrap" href="#top" aria-label="페이지 맨 위로">
+            <span class="brand">GAYEON LEE</span>
+            <span class="for-badge">FOR REPLY</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a class="back" href="index.html">← Portfolio</a>
+            <a href="#why">Why Reply</a>
+            <a href="#understanding">Understanding</a>
+            <a href="#why-me">Why Me</a>
+            <a href="#build">What I'd Build</a>
+            <a href="#work">How I Work</a>
+            <a href="#together">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ===== 00. HERO ===== -->
+    <header class="hero" id="top">
+        <div class="wrap hero-grid">
+            <section class="reveal">
+                <p class="eyebrow">UMC 11th · Backend Developer Application</p>
+                <h1>Let's Build<br><span class="hl">Reply</span> Together</h1>
+                <p class="applicant">지원자 <strong>이가연</strong> · Reply 백엔드 개발자 1지망</p>
+                <p class="hero-text">
+                    Spring Boot 팀 프로젝트에서 서비스 백엔드를 만들었고, 경량화한 AI 모델을 API로 서빙하며 응답 시간을 측정해 왔습니다.
+                    이 두 경험을 이어, Reply의 아이디어가 사장님의 키보드 안에서 빠르고 안정적으로 동작하는 서비스가 되도록 만들고 싶습니다.
+                </p>
+                <div class="core-chips">
+                    <div class="core-chip"><b>Backend Engineering</b><span>데이터 모델링 · REST API · 협업</span></div>
+                    <div class="core-chip"><b>AI &amp; NLP</b><span>모델 서빙 · 응답 시간 분석 · 분류 실험</span></div>
+                    <div class="core-chip"><b>Product Mindset</b><span>사용자 흐름 · 지표 기반 개선</span></div>
+                </div>
+                <div class="hero-actions">
+                    <a class="button primary" href="#build">기여하고 싶은 방향 보기 →</a>
+                    <a class="button secondary" href="index.html">Full Portfolio</a>
+                </div>
+            </section>
+
+            <aside class="glance reveal" aria-label="한눈에 보기">
+                <p class="glance-title">At a Glance · 1분 요약</p>
+                <dl>
+                    <div class="glance-row"><dt>Why</dt><dd>AI가 사장님의 실제 문제를 푸는 핵심이고, 데모데이가 아니라 출시와 운영을 목표로 하는 서비스이기 때문에</dd></div>
+                    <div class="glance-row"><dt>Fit</dt><dd>Spring Boot 백엔드 팀 개발 · FastAPI 모델 서빙과 응답 시간 측정 · NLP 분류 실험</dd></div>
+                    <div class="glance-row"><dt>Build</dt><dd>답글 생성 API의 응답 안정성, 사용량 차감 정합성, 답글 품질 지표 수집</dd></div>
+                </dl>
+                <div class="glance-stats">
+                    <div class="stat"><strong>11명</strong><span>여기도 팀 · 백엔드 5명</span></div>
+                    <div class="stat"><strong>−73.1%</strong><span>모델 경량화 후 평균 응답 시간</span></div>
+                    <div class="stat"><strong>+50%</strong><span>반복 실험으로 올린 LG Aimers 점수</span></div>
+                </div>
+            </aside>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== 01. WHY REPLY ===== -->
+        <section class="section" id="why">
+            <div class="wrap">
+                <div class="section-heading reveal"><p class="section-index">01</p><h2>Why Reply?</h2></div>
+                <p class="section-lead reveal">기획안을 읽으며 "이건 꼭 만들어 보고 싶다"고 느낀 지점을 네 가지로 정리했습니다.</p>
+
+                <div class="reason-list">
+                    <article class="reason reveal">
+                        <p class="reason-no">REASON 01</p>
+                        <h3>AI가 덧붙인 기능이 아니라, 문제를 푸는 본체라서</h3>
+                        <div class="saw"><b>기획안에서 본 것</b>여러 배달앱을 오가며 답글을 쓰는 시간, 악성 리뷰 하나에 흔들리는 마음. 사장님이 가장 원한 기능은 '상황에 맞는 답글 제안'이었습니다.</div>
+                        <p>지금까지 제게 AI는 정확도와 속도를 비교하는 실험 대상이었습니다. Reply에서는 AI를 빼면 서비스가 성립하지 않고, 그 결과물이 사장님의 하루에서 시간과 감정 소모를 실제로 줄입니다. 모델 성능 숫자보다 그 차이가 더 크게 와닿았습니다.</p>
+                    </article>
+                    <article class="reason reveal">
+                        <p class="reason-no">REASON 02</p>
+                        <h3>새 앱을 배우게 하지 않는 접근이라서</h3>
+                        <div class="saw"><b>기획안에서 본 것</b>계정 연동 없이, 답글을 쓰는 바로 그 자리에서 키보드만 바꿔 쓰는 구조. 가게 메뉴와 보상 기준은 한 번만 설정합니다.</div>
+                        <p>사용자가 이미 쓰고 있는 환경 안으로 들어간다는 점이 좋았습니다. 대신 키보드 안에서는 기다림이 길게 느껴지고, 실패하면 바로 흐름이 끊깁니다. 이 경험을 지키는 일이 상당 부분 백엔드 몫이라는 점에서 더 끌렸습니다.</p>
+                    </article>
+                    <article class="reason reveal">
+                        <p class="reason-no">REASON 03</p>
+                        <h3>제안은 AI가, 결정은 사장님이 하는 서비스라서</h3>
+                        <div class="saw"><b>기획안에서 본 것</b>자동 등록 서비스도 결국 불만 리뷰는 사장님 몫으로 남깁니다. Reply는 상황별 후보를 제안하고, 과한 보상 약속과 개인정보를 미리 경고합니다.</div>
+                        <p>실험을 하면서 모델 출력은 검증 없이 믿으면 안 된다는 것을 여러 번 배웠습니다. AI 결과를 그대로 내보내지 않고 검증한 뒤 사람에게 선택을 맡기는 구조는, 제가 기술을 다루는 방식과도 맞닿아 있습니다.</p>
+                    </article>
+                    <article class="reason reveal">
+                        <p class="reason-no">REASON 04</p>
+                        <h3>발표가 아니라 출시와 운영이 목표라서</h3>
+                        <div class="saw"><b>기획안에서 본 것</b>App Store 정식 출시, 실제 사장님의 사용 지표로 성과 증명, 그리고 1년간의 운영.</div>
+                        <p>제가 해 온 프로젝트는 대부분 발표나 제출에서 끝났습니다. 여기도를 런칭까지 고도화하고 있는 것도 실제 사용자를 만나 보고 싶어서입니다. Reply에서는 출시 이후의 데이터로 서비스를 고쳐 나가는 경험까지 해 보고 싶습니다.</p>
+                    </article>
+                </div>
+                <p class="why-close reveal">
+                    백엔드 개발과 AI 모델 서빙을 지금까지는 각각 다른 프로젝트에서 경험했습니다. Reply는 그 둘이 하나의 요청 흐름 안에서 만나는 서비스이고, 제가 가장 잘 기여할 수 있는 자리라고 생각합니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== 02. MY UNDERSTANDING ===== -->
+        <section class="section" id="understanding">
+            <div class="wrap">
+                <div class="section-heading reveal"><p class="section-index">02</p><h2>My Understanding of Reply</h2></div>
+                <p class="section-lead reveal">기획 내용을 다시 설명하기보다, <strong>각 가치가 백엔드에 어떤 요구사항이 되는지</strong>를 중심으로 정리했습니다.</p>
+
+                <div class="flow-strip reveal" aria-label="리뷰 하나가 답글이 되기까지">
+                    <div class="flow-step"><em>01</em><b>리뷰 복사</b>배달앱에서 사장님이</div>
+                    <div class="flow-step"><em>02</em><b>키보드 전환</b>리뷰 붙여넣기 · 마스킹</div>
+                    <div class="flow-step"><em>03</em><b>상황 분석</b>칭찬 · 요청 · 불만 · 악성</div>
+                    <div class="flow-step"><em>04</em><b>후보 생성</b>가게 정보 · 말투 반영</div>
+                    <div class="flow-step"><em>05</em><b>사장님 선택</b>탭 한 번으로 입력</div>
+                </div>
+
+                <div class="understand-grid">
+                    <article class="u-card reveal">
+                        <div class="u-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
+                        <h3>Seamless Experience</h3>
+                        <p class="what">이미 답글을 쓰던 화면에서 키보드만 바꿔 AI를 쓰는 경험.</p>
+                        <p class="means"><b>BACKEND 관점</b>키보드 안에서의 대기 시간이 곧 체감 품질입니다. 응답이 늦거나 실패해도 입력 흐름이 멈추지 않도록, 타임아웃과 오프라인 템플릿 전환이 핵심 요구사항입니다.</p>
+                    </article>
+                    <article class="u-card reveal">
+                        <div class="u-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/></svg></div>
+                        <h3>Context-aware AI</h3>
+                        <p class="what">리뷰 상황과 가게 메뉴 · 연락처 · 보상 기준 · 말투를 반영한 답글.</p>
+                        <p class="means"><b>BACKEND 관점</b>가게 프로필이 곧 프롬프트의 입력 데이터가 됩니다. 프로필 데이터 모델과 프롬프트 조립 로직을 분리해 두어야 상황별 전략을 바꿔 가며 개선할 수 있습니다.</p>
+                    </article>
+                    <article class="u-card reveal">
+                        <div class="u-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                        <h3>Trust &amp; Safety</h3>
+                        <p class="what">닉네임 · 연락처 마스킹, 키 입력 미전송, 위험 표현 · 과한 보상 약속 경고, 최종 등록은 사장님.</p>
+                        <p class="means"><b>BACKEND 관점</b>LLM 출력을 그대로 내보내지 않는 검증 단계가 필요합니다. 서버가 받는 데이터도 리뷰 · 별점 · 고른 답글로 최소화된 만큼, 저장과 로그에서도 이 원칙을 지켜야 합니다.</p>
+                    </article>
+                    <article class="u-card reveal">
+                        <div class="u-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+                        <h3>Data-driven Improvement</h3>
+                        <p class="what">답글 채택률 60% 이상, 수정 없이 쓴 비율, 재생성 비율, 주간 활성 사용으로 품질을 증명.</p>
+                        <p class="means"><b>BACKEND 관점</b>이 지표는 출시 후에 계산하려고 하면 늦습니다. 생성 · 선택 · 재생성 이벤트를 처음 API를 설계할 때부터 기록해 두어야 합니다.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 03. WHY ME ===== -->
+        <section class="section" id="why-me">
+            <div class="wrap">
+                <div class="section-heading reveal"><p class="section-index">03</p><h2>Why Me?</h2></div>
+                <p class="section-lead reveal">각 경험을 <strong>실제로 한 일 → Reply와의 연결 → 기여할 수 있는 일</strong> 순서로 정리했습니다. Reply에 가장 직접 닿아 있는 세 가지를 먼저 소개합니다.</p>
+
+                <div class="fit-list">
+                    <!-- 여기도 -->
+                    <article class="fit major reveal">
+                        <div class="fit-head">
+                            <div>
+                                <p class="fit-kicker">01 · Backend Engineering</p>
+                                <h3>여기도 — 지도 기반 로컬 문화 아카이빙 서비스</h3>
+                            </div>
+                            <a class="fit-link" href="index.html#project-yeogido">포트폴리오에서 보기 →</a>
+                        </div>
+                        <div class="fit-cols">
+                            <div class="fit-col exp">
+                                <h4><i>1</i>What I Experienced</h4>
+                                <ul>
+                                    <li>11명 팀(백엔드 5명)에서 여행 기록 · 리뷰 도메인 담당</li>
+                                    <li>담당 도메인 ERD 설계와 REST API 개발</li>
+                                    <li>S3 이미지를 objectKey 기준으로 저장하도록 구조 개선</li>
+                                    <li>Redis ZSet 기반 지역 랭킹 구현</li>
+                                    <li>Git Flow · PR 기반 협업, 프론트엔드 연동과 QA</li>
+                                </ul>
+                            </div>
+                            <div class="fit-col con">
+                                <h4><i>2</i>How It Connects</h4>
+                                <ul>
+                                    <li>Reply 백엔드도 가게 · 답글 · 태그 · 사용량을 저장하는 데이터 모델에서 출발합니다.</li>
+                                    <li>인프라가 바뀌어도 데이터가 흔들리지 않게 책임을 나눈 경험은, 프롬프트나 LLM 모델이 바뀌어도 버티는 구조를 고민하는 데 이어집니다.</li>
+                                    <li>Flutter 앱과 Swift 키보드, 두 클라이언트와 API를 맞추는 일이 많을 것입니다.</li>
+                                </ul>
+                            </div>
+                            <div class="fit-col do">
+                                <h4><i>3</i>How I Can Contribute</h4>
+                                <ul>
+                                    <li>가게 프로필 · 답글 이력 · 사용량 데이터 모델과 API 설계</li>
+                                    <li>사용자별 AI 사용량을 안정적으로 관리하는 구조</li>
+                                    <li>앱 개발자와 요청 · 응답 형식을 먼저 합의하고 맞춰 가는 연동 작업</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="fit-stack"><span>Java</span><span>Spring Boot</span><span>Spring Data JPA</span><span>MySQL</span><span>Redis</span><span>AWS S3</span></div>
+                    </article>
+
+                    <!-- 졸업논문 -->
+                    <article class="fit major reveal">
+                        <div class="fit-head">
+                            <div>
+                                <p class="fit-kicker">02 · AI Backend &amp; Model Serving</p>
+                                <h3>졸업논문 — 지식 증류 기반 금융 감성 분석 모델의 경량화와 백엔드 서빙 성능 분석</h3>
+                            </div>
+                            <a class="fit-link" href="index.html#project-thesis">포트폴리오에서 보기 →</a>
+                        </div>
+                        <div class="viz">
+                            <div class="metric-row">
+                                <div class="metric"><strong>3.72×</strong><span>평균 응답 속도 향상</span></div>
+                                <div class="metric"><strong>73.1%</strong><span>평균 지연 시간 감소</span></div>
+                                <div class="metric"><strong>14.12M</strong><span>Student 파라미터 수</span></div>
+                                <div class="metric"><strong>100회</strong><span>반복 측정</span></div>
+                            </div>
+                            <div class="bench">
+                                <p class="bench-title">평균 API 응답 시간</p>
+                                <div class="bench-row">
+                                    <span class="bench-label">Teacher · KR-FinBERT</span>
+                                    <div class="bench-track"><div class="bench-bar" style="--w:100%"></div></div>
+                                    <span class="bench-value">14.461ms</span>
+                                </div>
+                                <div class="bench-row">
+                                    <span class="bench-label">Student · KoELECTRA</span>
+                                    <div class="bench-track"><div class="bench-bar good" style="--w:26.9%"></div></div>
+                                    <span class="bench-value">3.889ms</span>
+                                </div>
+                                <p class="bench-note">동일 FastAPI 엔드포인트 · CPU FP32 · 모델 로딩 시간 제외</p>
+                            </div>
+                        </div>
+                        <div class="fit-cols">
+                            <div class="fit-col exp">
+                                <h4><i>1</i>What I Experienced</h4>
+                                <ul>
+                                    <li>Teacher · Student 모델을 같은 FastAPI 엔드포인트로 서빙</li>
+                                    <li>측정 조건을 고정하고(CPU FP32, 로딩 제외) 100회 반복 측정</li>
+                                    <li>파라미터 수 · 지연 시간 · 속도 배율로 경량화 효과 분석</li>
+                                </ul>
+                            </div>
+                            <div class="fit-col con">
+                                <h4><i>2</i>How It Connects</h4>
+                                <ul>
+                                    <li>Reply 답글 생성 API에서도 "사장님이 얼마나 기다리는가"가 핵심 품질입니다.</li>
+                                    <li>모델 성능과 서비스 응답 시간 사이에서 균형을 고민해 본 경험이 있습니다.</li>
+                                </ul>
+                            </div>
+                            <div class="fit-col do">
+                                <h4><i>3</i>How I Can Contribute</h4>
+                                <ul>
+                                    <li>답글 생성 API의 응답 시간을 조건을 고정해 측정하고 검증</li>
+                                    <li>대기 시간을 고려한 타임아웃 · 실패 처리 설계</li>
+                                    <li>LLM 후보를 비교할 때 속도 · 품질 · 비용을 같은 기준으로 기록</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="honest">이 실험은 직접 서빙한 경량 분류 모델의 결과이고, 외부 LLM API를 쓰는 Reply와는 응답 시간의 규모와 병목이 다릅니다. 가져가려는 것은 숫자가 아니라, 조건을 고정하고 반복 측정해 판단하는 방식입니다.</p>
+                    </article>
+
+                    <!-- 캡스톤 -->
+                    <article class="fit major reveal">
+                        <div class="fit-head">
+                            <div>
+                                <p class="fit-kicker">03 · NLP &amp; Knowledge Distillation</p>
+                                <h3>금융 감성 분석 캡스톤 — Knowledge Distillation 기반 모델 경량화</h3>
+                            </div>
+                            <a class="fit-link" href="index.html#project-capstone">포트폴리오에서 보기 →</a>
+                        </div>
+                        <div class="fit-cols">
+                            <div class="fit-col exp">
+                                <h4><i>1</i>What I Experienced</h4>
+                                <ul>
+                                    <li>FinBERT 기반 Teacher 모델 평가와 선정</li>
+                                    <li>Soft Label을 활용한 Teacher–Student 지식 증류 학습</li>
+                                    <li>Accuracy · Macro F1로 모델 비교, 기대에 못 미친 실험의 원인 분석</li>
+                                </ul>
+                            </div>
+                            <div class="fit-col con">
+                                <h4><i>2</i>How It Connects</h4>
+                                <ul>
+                                    <li>Reply는 답글을 쓰기 전에 리뷰를 칭찬 · 요청 · 불만 · 악성으로 먼저 읽습니다. 텍스트를 상황별로 분류하는 문제라는 점에서 같은 구조입니다.</li>
+                                    <li>분류가 틀리면 답글 전략 전체가 어긋난다는 점도 비슷합니다.</li>
+                                </ul>
+                            </div>
+                            <div class="fit-col do">
+                                <h4><i>3</i>How I Can Contribute</h4>
+                                <ul>
+                                    <li>상황 분류 결과를 샘플 리뷰로 점검하는 평가 세트 구성</li>
+                                    <li>상황별 출력 품질을 기준을 세워 비교하고 개선</li>
+                                    <li>"왜 이 결과가 나왔는지"를 실험으로 확인하는 접근</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="fit-stack"><span>Python</span><span>PyTorch</span><span>Transformers</span><span>FinBERT</span><span>KoELECTRA</span></div>
+                    </article>
+
+                    <!-- 보조 경험 -->
+                    <div class="minor-grid">
+                        <article class="fit minor reveal">
+                            <div class="fit-head">
+                                <div>
+                                    <p class="fit-kicker">04 · Data-driven Improvement</p>
+                                    <h3>LG Aimers 9기</h3>
+                                </div>
+                                <a class="fit-link" href="index.html#project-lg">보기 →</a>
+                            </div>
+                            <div class="steps" aria-label="제출 점수 변화">
+                                <div class="step-pt"><strong>756</strong><span>초기</span></div>
+                                <div class="step-pt"><em>+294.33</em><strong>1050.33</strong><span>개선 1</span></div>
+                                <div class="step-pt"><em>+74.29</em><strong>1124.62</strong><span>개선 2</span></div>
+                                <div class="step-pt final"><em>+12.39</em><strong>1137.01</strong><span>최종</span></div>
+                            </div>
+                            <div class="mini-block exp"><h4>Experienced</h4><p>시즌 정보 복원, 사전확률 · 상황별 모델링, 모델 융합을 가설 → 실험 → 검증으로 반복하며 점수를 올렸습니다.</p></div>
+                            <div class="mini-block con"><h4>Connects</h4><p>채택률 · 재생성 비율 같은 Reply 지표도 한 번에 오르지 않고, 무엇을 바꿨을 때 움직였는지 추적해야 합니다.</p></div>
+                            <div class="mini-block do"><h4>Contribute</h4><p>프롬프트나 정책을 바꿀 때마다 지표 변화를 기록하고 비교하는 개선 사이클.</p></div>
+                        </article>
+                        <article class="fit minor reveal">
+                            <div class="fit-head">
+                                <div>
+                                    <p class="fit-kicker">05 · AI × Real Environment</p>
+                                    <h3>AI-Based Sleep-Aware Smart Room</h3>
+                                </div>
+                                <a class="fit-link" href="index.html#project-iot">보기 →</a>
+                            </div>
+                            <div class="mini-block exp"><h4>Experienced</h4><p>MediaPipe · OpenCV로 졸음 상태를 감지하고 Raspberry Pi로 조명 · 부저 · 미디어를 제어하는 흐름을 하나의 시스템으로 묶었습니다.</p></div>
+                            <div class="mini-block con"><h4>Connects</h4><p>실험실에서 잘 되던 AI도 실제 환경에서는 예외가 생깁니다. Reply도 앱 · 키보드 · 서버 · LLM이 이어진 흐름이라 어느 한 곳의 실패가 전체 경험에 영향을 줍니다.</p></div>
+                            <div class="mini-block do"><h4>Contribute</h4><p>구성 요소 사이의 데이터 흐름과 실패 지점을 먼저 그려 보고 대응을 설계하는 습관.</p></div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 04. WHAT I WANT TO BUILD ===== -->
+        <section class="section" id="build">
+            <div class="wrap">
+                <div class="section-heading reveal"><p class="section-index">04</p><h2>What I Want to Build</h2></div>
+                <p class="section-lead reveal">기획안의 기술 구조를 바탕으로, 백엔드 개발자로서 고민하고 싶은 지점을 정리했습니다. <strong>기획안에 있는 내용과 제가 덧붙이는 제안을 구분해 표시</strong>했습니다.</p>
+
+                <h3 class="sub-title reveal">Proposed Backend Architecture</h3>
+                <div class="legend reveal">
+                    <span class="tag plan">● 기획안에 명시된 구조</span>
+                    <span class="tag prop">◌ 제가 덧붙이는 제안 · 합류 후 협의</span>
+                    <span class="tag">백엔드 스택 · DB · LLM 모델은 미정으로 표기</span>
+                </div>
+
+                <div class="arch reveal">
+                    <div class="arch-main">
+                        <div class="node">
+                            <div class="node-top"><span class="node-name"><span class="n">C</span>Client · iPhone</span><span class="tag plan">기획안</span></div>
+                            <div class="client-chips"><span>Flutter Container App</span><i>↔</i><span>App Group</span><i>↔</i><span>Swift Keyboard Extension</span></div>
+                            <p>로그인 토큰 · 가게 프로필 · 템플릿 공유. 닉네임 · 연락처를 가린 뒤 리뷰 · 별점만 전송</p>
+                        </div>
+                        <div class="arrow-wrap"><div class="arrow"><span>HTTPS · 리뷰 · 별점 · 선택한 상황</span><i class="tip"></i></div></div>
+
+                        <div class="backend-box">
+                            <span class="box-label">Backend API · 스택 미정</span>
+                            <div class="node">
+                                <div class="node-top"><span class="node-name"><span class="n">1</span>Authentication &amp; Usage Check</span><span class="tag plan">기획안</span></div>
+                                <p>토큰 확인, 남은 사용량 · 구독 상태 확인</p>
+                                <span class="add">요청 ID로 같은 요청의 중복 처리 · 중복 차감 방지</span>
+                            </div>
+                            <div class="arrow-wrap"><div class="arrow"><i class="tip"></i></div></div>
+                            <div class="node">
+                                <div class="node-top"><span class="node-name"><span class="n">2</span>AI Orchestration &amp; Prompt Construction</span><span class="tag plan">기획안</span></div>
+                                <p>리뷰 상황 + 가게 정보 · 말투를 함께 담아 요청 구성</p>
+                                <span class="add">상황별 프롬프트 템플릿을 버전으로 관리해 개선 전후 비교</span>
+                            </div>
+                            <div class="arrow-wrap"><div class="arrow"><span>요청 · 타임아웃 10초</span><i class="tip"></i></div></div>
+                            <div class="node ext">
+                                <div class="node-top"><span class="node-name"><span class="n">↗</span>LLM API · 모델 미정</span><span class="tag plan">기획안</span></div>
+                                <p>상황 분류 + 답글 후보를 JSON으로 반환. 학습에 쓰지 않는 조건의 API만 사용</p>
+                            </div>
+                            <div class="arrow-wrap"><div class="arrow"><i class="tip"></i></div></div>
+                            <div class="node">
+                                <div class="node-top"><span class="node-name"><span class="n">3</span>Structured Output &amp; Safety Validation</span><span class="tag plan">기획안</span></div>
+                                <p>스키마 검증, 위험 표현 · 과한 보상 약속 검사</p>
+                                <span class="add">검증 실패 유형을 남겨 프롬프트 개선의 근거로 활용</span>
+                            </div>
+                            <div class="arrow-wrap"><div class="arrow"><i class="tip"></i></div></div>
+                            <div class="node">
+                                <div class="node-top"><span class="node-name"><span class="n">4</span>Response Delivery &amp; Usage Tracking</span><span class="tag plan">기획안</span></div>
+                                <p>성공한 요청만 사용량 차감, 후보 카드로 반환</p>
+                                <span class="add">생성 · 선택 · 재생성 이벤트 기록 → 채택률 · 재생성 비율 계산</span>
+                            </div>
+                            <div class="fallback"><b>FALLBACK</b><span>10초 안에 응답이 없거나 실패하면 오프라인 템플릿으로 전환하고 사용량은 차감하지 않습니다. <em style="font-style:normal;color:var(--faint)">(기획안)</em></span></div>
+                        </div>
+                        <p class="return">↩ 키보드에 후보 카드 표시 → 사장님이 탭해서 입력</p>
+                    </div>
+
+                    <aside class="arch-side">
+                        <p class="side-label">Data · Infra</p>
+                        <div class="side-node">
+                            <div class="node-top"><b>Database</b><span class="tag plan">기획안</span></div>
+                            <p>가게 · 답글 · 태그 · 사용량 저장</p>
+                        </div>
+                        <div class="side-node">
+                            <div class="node-top"><b>Batch</b><span class="tag plan">기획안</span></div>
+                            <p>자주 나온 불만 집계 · 월간 요약</p>
+                        </div>
+                        <div class="side-node">
+                            <div class="node-top"><b>App Store 구독</b><span class="tag plan">기획안</span></div>
+                            <p>인앱 구독 · 구매 복원 → 서버의 구독 상태와 사용량 정책 연동</p>
+                        </div>
+                        <div class="side-node prop">
+                            <div class="node-top"><b>Cache · Counter</b><span class="tag prop">제안</span></div>
+                            <p>동시 요청에서도 정확한 사용량 차감, 짧은 시간 반복 요청 제한. 필요할 때 도입 검토</p>
+                        </div>
+                        <div class="side-node prop">
+                            <div class="node-top"><b>Logging · Monitoring</b><span class="tag prop">제안</span></div>
+                            <p>응답 시간 p50 · p95, 실패 · 타임아웃 비율, 토큰 사용량. 리뷰 원문은 남기지 않는 방향</p>
+                        </div>
+                        <p class="arch-note">기획안에서도 백엔드 스택과 LLM 모델은 <strong>합류 후 개발자가 정할 열린 결정</strong>으로 남겨 두었습니다. 제가 가장 익숙한 것은 Spring Boot · MySQL · Redis이고 FastAPI 서빙 경험도 있지만, 팀의 일정과 운영 비용을 보고 함께 정하고 싶습니다.</p>
+                    </aside>
+                </div>
+
+                <h3 class="sub-title reveal" style="margin-top:48px">Technical Contribution</h3>
+                <p class="sub-lead reveal">각 항목을 펼치면 Reply에서의 문제와 제가 시도하고 싶은 방법을 볼 수 있습니다. 태그는 기획안 로드맵 기준으로 제가 생각한 우선순위입니다.</p>
+
+                <div class="contrib">
+                    <details class="c-item reveal" open>
+                        <summary>
+                            <span class="c-no">01</span>
+                            <span class="c-title"><b>AI Response Performance</b><span>사장님이 키보드 앞에서 기다리는 시간</span><span class="c-tags"><span class="tag mvp">v1.0 MVP</span><span class="tag">출시 후 계속</span></span></span>
+                            <span class="chev">▾</span>
+                        </summary>
+                        <div class="c-body">
+                            <h5 class="problem">Problem in Reply</h5>
+                            <p>LLM 응답은 요청마다 편차가 큽니다. 평균만 보면 괜찮아 보여도, 느린 몇 번이 "키보드가 멈췄다"는 경험을 만듭니다.</p>
+                            <h5>What I'd Do</h5>
+                            <ul>
+                                <li>평균과 함께 p95 응답 시간을 기록하고, 10초 타임아웃이 실제로 몇 번 걸리는지 확인</li>
+                                <li>후보 LLM을 같은 리뷰 세트로 돌려 응답 시간 · 답글 품질 · 토큰 사용량을 한 표로 비교</li>
+                                <li>기획안의 리뷰당 약 4원 원가 추정을 실제 토큰 로그로 확인</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="c-item reveal">
+                        <summary>
+                            <span class="c-no">02</span>
+                            <span class="c-title"><b>Reliable AI Backend</b><span>LLM이 이상한 답을 줘도 서비스는 멈추지 않게</span><span class="c-tags"><span class="tag mvp">v1.0 MVP</span></span></span>
+                            <span class="chev">▾</span>
+                        </summary>
+                        <div class="c-body">
+                            <h5 class="problem">Problem in Reply</h5>
+                            <p>JSON 형식이 깨지거나, 과한 보상을 약속하거나, 개인정보가 섞인 답글이 그대로 사장님께 가면 안 됩니다.</p>
+                            <h5>What I'd Do</h5>
+                            <ul>
+                                <li>응답 스키마를 정해 두고 검증 실패 시 재요청 또는 템플릿으로 전환</li>
+                                <li>위험 표현 · 보상 약속 · 개인정보 검사를 규칙으로 분리해 기획 정책과 맞춰 관리</li>
+                                <li>API 실패 · 타임아웃 · 검증 실패 각각의 처리 흐름을 테스트로 고정</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="c-item reveal">
+                        <summary>
+                            <span class="c-no">03</span>
+                            <span class="c-title"><b>Usage &amp; Subscription</b><span>수익 모델과 직결되는 사용량 정합성</span><span class="c-tags"><span class="tag mvp">v1.0 MVP</span></span></span>
+                            <span class="chev">▾</span>
+                        </summary>
+                        <div class="c-body">
+                            <h5 class="problem">Problem in Reply</h5>
+                            <p>무료 월 30건, 매월 1일 초기화, 같은 리뷰의 톤 바꾸기 · 다시 생성은 추가 차감 없음, 실패 시 차감 없음. 규칙이 많고, 버튼을 두 번 누르는 순간 정합성이 깨지기 쉽습니다.</p>
+                            <h5>What I'd Do</h5>
+                            <ul>
+                                <li>"성공한 요청만 차감"을 하나의 트랜잭션 흐름으로 묶고, 요청 ID로 중복 차감 방지</li>
+                                <li>같은 리뷰 재생성을 식별할 기준을 정해 무료 재생성 정책을 일관되게 적용</li>
+                                <li>App Store 구독 상태가 바뀌면 사용량 정책이 바로 따라가도록 상태를 한곳에서 관리</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="c-item reveal">
+                        <summary>
+                            <span class="c-no">04</span>
+                            <span class="c-title"><b>Context-aware Prompting</b><span>가게마다 다른 답글이 나오도록</span><span class="c-tags"><span class="tag mvp">v1.0 MVP</span><span class="tag">말투 학습은 v1.1+</span></span></span>
+                            <span class="chev">▾</span>
+                        </summary>
+                        <div class="c-body">
+                            <h5 class="problem">Problem in Reply</h5>
+                            <p>같은 불만 리뷰라도 가게의 메뉴, 연락처, 보상 기준에 따라 답글이 달라야 합니다. 정보가 늘어날수록 프롬프트가 길어지고 결과가 흔들릴 수 있습니다.</p>
+                            <h5>What I'd Do</h5>
+                            <ul>
+                                <li>가게 프로필 · 리뷰 상황 · 응답 정책을 구조화된 입력으로 만들고 프롬프트 조립을 한곳에서 관리</li>
+                                <li>상황별(칭찬 · 요청 · 불만 · 악성) 샘플 리뷰 세트로 출력 일관성 점검</li>
+                                <li>프롬프트 실무 경험은 없는 만큼, 기획팀의 응답 정책을 기준으로 비교 실험부터 시작</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="c-item reveal">
+                        <summary>
+                            <span class="c-no">05</span>
+                            <span class="c-title"><b>Data-driven Quality</b><span>데모데이 목표인 채택률 60%를 확인할 수 있게</span><span class="c-tags"><span class="tag">출시 직후</span></span></span>
+                            <span class="chev">▾</span>
+                        </summary>
+                        <div class="c-body">
+                            <h5 class="problem">Problem in Reply</h5>
+                            <p>채택률 · 수정 없이 쓴 비율 · 재생성 비율은 이벤트가 쌓여 있어야 계산할 수 있습니다. 동시에 리뷰 원문 같은 데이터는 최소한만 다뤄야 합니다.</p>
+                            <h5>What I'd Do</h5>
+                            <ul>
+                                <li>지표 정의를 PM과 먼저 맞추고, 그에 필요한 이벤트만 기록</li>
+                                <li>프롬프트 버전별로 지표를 나눠 보고, 수정 비율이 높은 상황부터 개선</li>
+                                <li>숫자로 안 보이는 부분은 실제 사장님 피드백과 함께 확인</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="c-item reveal">
+                        <summary>
+                            <span class="c-no">06</span>
+                            <span class="c-title"><b>Backend Reliability &amp; Operation</b><span>1년 운영을 버틸 수 있는 구조</span><span class="c-tags"><span class="tag">출시 전후 지속</span></span></span>
+                            <span class="chev">▾</span>
+                        </summary>
+                        <div class="c-body">
+                            <h5 class="problem">Problem in Reply</h5>
+                            <p>출시 후에는 사장님이 겪은 오류를 재현하기 어렵고, 키보드 익스텐션 특성상 앱 쪽 로그도 제한적입니다.</p>
+                            <h5>What I'd Do</h5>
+                            <ul>
+                                <li>요청마다 추적 ID를 두어 앱 · 키보드 · 서버 로그를 이어 볼 수 있게</li>
+                                <li>핵심 API는 정상 · 실패 · 경계 케이스 테스트를 갖추고 배포</li>
+                                <li>에러 비율과 응답 시간에 기준선을 두고, 넘으면 바로 알 수 있게</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+
+                <h3 class="sub-title reveal" style="margin-top:48px">If I Join — First Weeks <span class="tag prop">제안</span></h3>
+                <p class="sub-lead reveal">기획안의 "팀 빌딩 후 2–3주 안에 App Store 심사 제출" 일정에 맞춰, 백엔드 쪽에서 먼저 할 일을 이렇게 생각해 봤습니다.</p>
+                <div class="plan-line reveal">
+                    <div class="pl-step"><b>Week 1</b><strong>합의와 뼈대</strong><p>앱 · 키보드 개발자와 API 요청 · 응답 형식 합의. 가게 · 사용량 데이터 모델, 스택 결정</p></div>
+                    <div class="pl-step"><b>Week 2</b><strong>답글 생성 흐름</strong><p>사용량 확인 → LLM 호출 → 검증 → 차감까지 한 흐름 완성. 타임아웃 · 실패 처리</p></div>
+                    <div class="pl-step"><b>Week 3</b><strong>안정화와 제출</strong><p>예외 케이스 테스트, 로그 · 이벤트 기록, 구독 상태 연동 점검</p></div>
+                    <div class="pl-step"><b>After Launch</b><strong>지표로 개선</strong><p>응답 시간 · 채택률 확인, 수정 비율이 높은 상황부터 프롬프트 개선</p></div>
+                </div>
+
+                <p class="priority-note reveal">여기 적은 내용을 모두 MVP에 넣자는 뜻은 아닙니다. 2–3주 안에 출시해야 하는 만큼 v1.0에 꼭 필요한 것부터 고르고, 나머지는 실제 사용 데이터를 보며 팀과 우선순위를 정하겠습니다.</p>
+            </div>
+        </section>
+
+        <!-- ===== 05. HOW I WORK ===== -->
+        <section class="section" id="work">
+            <div class="wrap">
+                <div class="section-heading reveal"><p class="section-index">05</p><h2>How I Work</h2></div>
+                <p class="section-lead reveal">장점을 말로 늘어놓기보다, 실제로 그렇게 일했던 경험을 함께 적었습니다.</p>
+                <div class="work-list">
+                    <div class="work-row reveal">
+                        <div class="work-key"><b>Communication</b><span>기획 의도를 먼저 이해하기</span></div>
+                        <p class="work-claim">요구사항을 그대로 받기보다 왜 필요한지 먼저 묻고, 구현이 어려운 부분은 대안과 함께 빨리 공유합니다.</p>
+                        <p class="work-proof"><b>EVIDENCE</b>여기도에서 11명 팀과 PR 리뷰로 코드를 맞추고, 프론트엔드와 API를 연동하며 QA까지 함께 진행했습니다.</p>
+                    </div>
+                    <div class="work-row reveal">
+                        <div class="work-key"><b>Ownership</b><span>맡은 기능은 끝까지</span></div>
+                        <p class="work-claim">담당 기능은 설계부터 연동, 테스트, 오류 대응까지 제 일로 생각합니다.</p>
+                        <p class="work-proof"><b>EVIDENCE</b>여행 기록 · 리뷰 도메인의 ERD부터 API, 연동, QA까지 맡았고, 프로젝트가 끝난 뒤에도 런칭을 목표로 고도화를 이어가고 있습니다.</p>
+                    </div>
+                    <div class="work-row reveal">
+                        <div class="work-key"><b>Learning &amp; Sharing</b><span>배운 것은 나누기</span></div>
+                        <p class="work-claim">처음 쓰는 기술도 빠르게 익히고, 익힌 것은 팀이 함께 쓸 수 있게 정리합니다.</p>
+                        <p class="work-proof"><b>EVIDENCE</b>웹프로그래밍 수업 조교로 실습 수업을 직접 진행하며 HTML · CSS · JavaScript · MySQL · React · Node.js를 지도하고, 학생들의 오류를 함께 디버깅하고 있습니다. UMC 11기 Product Engineer Mobile 파트에서는 Flutter · NestJS를 학습하며 스터디 리더를 맡고 있어, Reply 앱 개발자의 작업 흐름을 이해하며 협업할 수 있습니다.</p>
+                    </div>
+                    <div class="work-row reveal">
+                        <div class="work-key"><b>Product Mindset</b><span>사용자 입장에서 완성도 보기</span></div>
+                        <p class="work-claim">기능이 동작하는지보다, 사용자가 쓸 때 불편하지 않은지를 기준으로 완성도를 봅니다.</p>
+                        <p class="work-proof"><b>EVIDENCE</b>디지털콘텐츠학부에서 사용자 경험을 공부하다 직접 만들고 싶어 컴퓨터공학부로 전과했습니다. 지금도 부전공으로 이어가고 있습니다.</p>
+                    </div>
+                    <div class="work-row reveal">
+                        <div class="work-key"><b>Evidence-based</b><span>측정해서 판단하기</span></div>
+                        <p class="work-claim">"더 빠를 것 같다", "더 나을 것 같다"에서 멈추지 않고 측정해서 확인합니다.</p>
+                        <p class="work-proof"><b>EVIDENCE</b>졸업논문에서 100회 반복 측정으로 응답 시간을 비교했고, LG Aimers에서는 가설과 실험을 반복해 756점에서 1137.01점까지 올렸습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 06. TOGETHER ===== -->
+        <section class="section" id="together">
+            <div class="wrap">
+                <div class="closing reveal">
+                    <p class="section-index" style="margin-bottom:14px">06</p>
+                    <h2>Let's Build Reply Together</h2>
+                    <p>백엔드 개발, AI 모델 서빙, 데이터 분석을 지금까지는 각각 다른 프로젝트에서 경험했습니다. Reply에서는 이 경험을 하나의 실제 서비스 안에서 연결해 보고 싶습니다.</p>
+                    <p>기획 단계의 좋은 아이디어가 실제 사장님의 하루에 닿을 수 있도록, 팀원들과 함께 고민하고 맡은 역할은 끝까지 책임지겠습니다.</p>
+                    <div class="actions">
+                        <a class="button primary" href="index.html">View Full Portfolio</a>
+                        <a class="button secondary" href="https://github.com/yeonie0309" target="_blank" rel="noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 8.21 23.9c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.08 1.83 2.82 1.3 3.51.99.11-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6.01 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+                            GitHub
+                        </a>
+                        <a class="button secondary" href="index.html#contact">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                            Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer wrap">
+            <a class="brand" href="index.html">GAYEON LEE</a>
+            <a href="index.html">← 전체 포트폴리오로 돌아가기</a>
+        </footer>
+    </main>
+</div>
+
+<script>
+    (function () {
+        "use strict";
+        var progress = document.getElementById("scrollProgress");
+        var topbar = document.getElementById("topbar");
+        function onScroll() {
+            var h = document.documentElement;
+            var max = h.scrollHeight - h.clientHeight;
+            progress.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + "%";
+            topbar.classList.toggle("scrolled", h.scrollTop > 20);
+        }
+        document.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        var toggle = document.getElementById("navToggle");
+        var links = document.getElementById("navLinks");
+        toggle.addEventListener("click", function () { links.classList.toggle("open"); });
+        links.addEventListener("click", function (e) { if (e.target.tagName === "A") links.classList.remove("open"); });
+
+        var reveals = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.style.transitionDelay = (entry.target.dataset.delay || 0) + "ms";
+                        entry.target.classList.add("in");
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+            reveals.forEach(function (el) {
+                var siblings = el.parentElement.querySelectorAll(":scope > .reveal");
+                el.dataset.delay = (Array.prototype.indexOf.call(siblings, el) % 4) * 80;
+                io.observe(el);
+            });
+        } else {
+            reveals.forEach(function (el) { el.classList.add("in"); });
+        }
+
+        var glow = document.getElementById("cursorGlow");
+        if (window.matchMedia("(pointer: fine)").matches) {
+            var gx = 0, gy = 0, cx = 0, cy = 0;
+            window.addEventListener("mousemove", function (e) { gx = e.clientX; gy = e.clientY; glow.style.opacity = "1"; });
+            window.addEventListener("mouseout", function () { glow.style.opacity = "0"; });
+            (function loop() {
+                cx += (gx - cx) * 0.12; cy += (gy - cy) * 0.12;
+                glow.style.left = cx + "px"; glow.style.top = cy + "px";
+                requestAnimationFrame(loop);
+            })();
+        }
+    })();
+</script>
+</body>
+</html>
