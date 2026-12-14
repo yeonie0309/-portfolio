@@ -756,7 +756,7 @@
 
         /* ---------- For 한 끼 뚝딱 (지원 전용 섹션) ---------- */
         .hk-section p, .hk-section li { word-break: keep-all; }
-        .hk-section { --hk: #ff8a6b; --hk-soft: rgba(255, 138, 107, 0.12); --hk-line: rgba(255, 138, 107, 0.38); --hk-cream: #ffe9df; }
+        .hk-section { --hk: #ff8a6b; --hk-soft: rgba(255, 138, 107, 0.12); --hk-line: rgba(255, 138, 107, 0.38); --hk-cream: #ffe9df; --hk-body: #c6c6d4; }
         .hk-section .section-index { color: var(--hk); }
         .hk-intro {
             position: relative;
@@ -801,7 +801,7 @@
         }
         .hk-position .nw { white-space: nowrap; }
         .hk-position .sep { color: var(--faint); -webkit-text-fill-color: var(--faint); margin: 0 6px; font-weight: 400; }
-        .hk-intro-text { color: #e6dcd8; max-width: 620px; font-size: 1rem; }
+        .hk-intro-text { color: #e6dcd8; max-width: 640px; font-size: 1rem; line-height: 1.85; }
         .hk-intro-side { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
         .hk-leader-badge {
             padding: 22px 22px;
@@ -840,8 +840,9 @@
             gap: 22px;
             margin-bottom: 52px;
         }
-        .hk-why p { color: var(--muted); font-size: 0.95rem; padding-top: 14px; border-top: 1px solid var(--hk-line); }
-        .hk-why strong { color: var(--text); font-weight: 500; }
+        .hk-why > div { padding-top: 16px; border-top: 1px solid var(--hk-line); }
+        .hk-why h4 { font-size: 1.04rem; font-weight: 600; color: var(--hk-cream); line-height: 1.45; margin-bottom: 10px; }
+        .hk-why p { color: var(--hk-body); font-size: 0.95rem; line-height: 1.85; }
 
         .hk-strengths { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 52px; }
         .hk-card {
@@ -856,7 +857,7 @@
         .hk-card-tag { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 8px; }
         .hk-card-tag.learning { color: var(--hk); }
         .hk-card h4 { font-family: var(--font-display); font-size: 1.18rem; margin-bottom: 10px; }
-        .hk-card p { color: var(--muted); font-size: 0.93rem; }
+        .hk-card p { color: var(--hk-body); font-size: 0.93rem; line-height: 1.8; }
         .hk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
         .hk-chips span { font-family: var(--font-display); font-size: 0.76rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-strong); background: rgba(0,0,0,0.22); color: var(--text); }
 
@@ -871,7 +872,7 @@
         }
         .hk-leader-head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 28px; align-items: start; margin-bottom: 26px; }
         .hk-leader-head .hk-block-label { font-size: 1.4rem; line-height: 1.3; margin-bottom: 0; }
-        .hk-leader-lead { color: #e6dcd8; font-size: 0.98rem; }
+        .hk-leader-lead { color: #e6dcd8; font-size: 0.98rem; line-height: 1.85; }
         .hk-path { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; margin-bottom: 26px; }
         .hk-path::before { content: ""; position: absolute; left: 8px; right: 8px; top: 7px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--hk)); opacity: 0.6; }
         .hk-path li { position: relative; padding: 26px 14px 0 0; display: flex; flex-direction: column; gap: 2px; }
@@ -887,14 +888,14 @@
         .hk-leader-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
         .hk-leader-points div { padding: 16px 18px; border-radius: 14px; background: var(--hk-soft); border: 1px solid rgba(255,138,107,0.2); }
         .hk-leader-points strong { display: block; font-size: 0.98rem; margin-bottom: 4px; color: var(--hk-cream); }
-        .hk-leader-points p { font-size: 0.86rem; color: var(--muted); }
+        .hk-leader-points p { font-size: 0.88rem; color: var(--hk-body); line-height: 1.75; }
 
         .hk-bring { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--border); margin-bottom: 40px; }
         .hk-bring li { padding: 20px 22px 20px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
         .hk-bring li:nth-child(odd) { padding-right: 28px; border-right: 1px solid var(--border); }
         .hk-bring li:nth-child(even) { padding-left: 28px; }
         .hk-bring strong { font-size: 1.02rem; }
-        .hk-bring p { font-size: 0.9rem; color: var(--muted); }
+        .hk-bring p { font-size: 0.92rem; color: var(--hk-body); line-height: 1.8; }
         .hk-bring span { align-self: flex-start; font-size: 0.74rem; color: var(--hk); font-family: var(--font-display); padding: 2px 9px; border-radius: 999px; border: 1px solid var(--hk-line); }
 
         .hk-closing {
@@ -903,13 +904,13 @@
             border-left: 3px solid var(--hk);
             background: linear-gradient(100deg, rgba(255,138,107,0.12), rgba(255,255,255,0.02));
         }
-        .hk-closing-main { font-size: 1.06rem; color: #f2e9e5; }
+        .hk-closing-main { font-size: 1.06rem; color: #f2e9e5; line-height: 1.85; }
         .hk-closing-sub { font-size: 0.86rem; color: var(--muted); }
 
         @media (max-width: 900px) {
             .hk-intro { grid-template-columns: 1fr; padding: 28px 22px; gap: 22px; }
             .hk-why, .hk-strengths, .hk-leader-head, .hk-leader-points, .hk-bring { grid-template-columns: 1fr; }
-            .hk-why { gap: 16px; }
+            .hk-why { gap: 24px; }
             .hk-leader { padding: 24px 20px; }
             .hk-path { grid-template-columns: 1fr; gap: 14px; }
             .hk-path::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: linear-gradient(var(--accent), var(--hk)); }
@@ -1500,8 +1501,8 @@
                         <h3 class="hk-title">한 끼 뚝딱</h3>
                         <p class="hk-position"><span class="nw">Product Engineer</span> <span class="sep">|</span> <span class="nw">Mobile Full&#8209;stack</span></p>
                         <p class="hk-intro-text">
-                            Spring Boot 팀 프로젝트에서 실제 서비스의 백엔드를 만들어 왔고, UMC 11기에서는 Flutter와 NestJS로 모바일 화면부터 서버까지 이어지는 개발을 배우고 있습니다.
-                            한 끼 뚝딱에서 이 경험을 모아, 사용자의 화면과 서버가 함께 맞물려 돌아가는 서비스를 만들고 싶습니다.
+                            Spring Boot 기반 팀 프로젝트를 통해 백엔드 개발 경험을 쌓았으며, UMC 11기에서는 PE Mobile 스터디 리더로 활동하며 Flutter와 NestJS 기반의 모바일 풀스택 개발로 역량을 확장하고 있습니다.
+                            이러한 경험을 바탕으로 한 끼 뚝딱의 기획 의도를 이해하고, 사용자 경험부터 서비스 구조까지 함께 고민하는 Product Engineer로 참여하고 싶습니다.
                         </p>
                     </div>
                     <div class="hk-intro-side">
@@ -1520,17 +1521,18 @@
                 <div class="hk-block reveal">
                     <p class="hk-block-label"><span>01</span>Why 한 끼 뚝딱?</p>
                     <div class="hk-why">
-                        <p>
-                            한 끼 뚝딱이 다루는 문제는 1인 가구라면 한 번쯤 겪어 본 일입니다. 요리 한 번에 필요한 건 조금인데, 사고 나면 남은 재료는 결국 버려집니다.
-                            이 문제를 소포장 상품이 아니라 <strong>이웃 간 소분과 동네 편의점 거점</strong>으로 풀어낸다는 점이 새로웠습니다. 직거래가 어려웠던 이유인 신뢰와 위생을 위생 체크리스트, 거점 보관, QR 인증 같은 장치로 서비스 안에서 해결하려는 점도 설득력 있었습니다.
-                        </p>
-                        <p>
-                            무엇보다 끌린 건 <strong>등록부터 맡기기, 보관, 픽업까지 온라인 화면과 오프라인 거래가 하나의 흐름으로 이어진다</strong>는 점입니다. 사용자가 화면에서 보는 소분의 상태와 서버가 관리하는 상태가 정확히 맞아야 이웃 간 거래가 믿을 수 있게 됩니다.
-                            화면과 서버를 함께 다루는 Product Engineer에게 가장 많이 고민하고 배울 수 있는 구조라고 생각했습니다.
-                        </p>
-                        <p>
-                            지금까지는 백엔드를 중심으로 서비스를 만들어 왔고, 지금은 모바일 풀스택으로 경험을 넓혀 가고 있습니다. 한 끼 뚝딱에서는 데이터 설계 경험을 바탕으로 사용자 화면까지 이어지는 흐름 전체를 팀과 함께 완성해 보고 싶습니다.
-                        </p>
+                        <div>
+                            <h4>일상 속 문제에서 출발한 서비스</h4>
+                            <p>1인 가구가 필요한 양보다 많은 식재료를 구매하고, 결국 남은 재료를 버리게 되는 문제에 공감했습니다. 일상에서 쉽게 겪을 수 있는 불편함을 해결하면서 경제적 부담과 식재료 낭비까지 줄일 수 있다는 점에서 서비스의 가치에 매력을 느꼈습니다.</p>
+                        </div>
+                        <div>
+                            <h4>온라인과 오프라인을 연결하는 경험</h4>
+                            <p>단순한 식재료 거래를 넘어 이웃 간 소분과 지역 거점을 연결하고, 거래 과정에서 발생할 수 있는 신뢰와 위생 문제까지 고려했다는 점이 인상 깊었습니다. 등록부터 보관, 신청, 수령까지 하나의 사용자 경험으로 연결된다는 점에서 다른 서비스와의 차별성을 느꼈습니다.</p>
+                        </div>
+                        <div>
+                            <h4>Product Engineer로서의 성장과 기여</h4>
+                            <p>백엔드 개발 경험을 바탕으로 모바일 풀스택까지 역량을 확장하고 있는 만큼, 사용자 화면과 서버 로직이 긴밀하게 연결되는 한 끼 뚝딱에 매력을 느꼈습니다. 기존 경험을 활용하면서도 새로운 기술적 과제를 마주하고, 팀원들과 함께 완성도 높은 서비스를 만들어가고 싶습니다.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -1542,24 +1544,24 @@
                     <article class="hk-card hk-card-wide reveal">
                         <p class="hk-card-tag">Experienced</p>
                         <h4>Backend &amp; Data Architecture</h4>
-                        <p>11명 규모 팀 프로젝트에서 Spring Boot로 실제 서비스의 ERD와 REST API를 설계하고 구현했습니다. 인프라가 바뀌어도 데이터가 흔들리지 않도록 저장 구조를 개선하는 등, 데이터의 안정성과 유지보수성을 먼저 생각합니다.</p>
+                        <p>11명 규모의 팀 프로젝트에서 Spring Boot 기반 백엔드 개발을 담당하며 ERD와 REST API를 설계하고 구현했습니다. 데이터 구조 개선과 API 연동 경험을 바탕으로 서비스의 안정성과 유지보수성을 고려합니다.</p>
                         <div class="hk-chips"><span>Spring Boot</span><span>MySQL</span><span>Redis</span><span>AWS S3</span><span>REST API</span></div>
                     </article>
                     <article class="hk-card hk-card-wide reveal">
                         <p class="hk-card-tag learning">Learning · UMC 11기</p>
                         <h4>Mobile Full-stack</h4>
-                        <p>PE Mobile 파트에서 Flutter · Dart로 화면을, NestJS · MySQL로 서버를 함께 배우고 있습니다. 백엔드를 먼저 경험했기 때문에, 화면에 필요한 데이터가 API와 DB에서 어떻게 만들어지는지 함께 보며 익히고 있습니다.</p>
+                        <p>UMC 11기 PE Mobile 파트에서 Flutter·Dart와 NestJS·MySQL을 기반으로 모바일 풀스택 개발을 학습하고 있습니다. 기존 백엔드 개발 경험을 바탕으로 사용자 화면부터 API, 데이터베이스까지 이어지는 전체 서비스 흐름을 함께 이해하고자 합니다.</p>
                         <div class="hk-chips"><span>Flutter</span><span>Dart</span><span>NestJS</span><span>MySQL</span></div>
                     </article>
                     <article class="hk-card reveal">
                         <p class="hk-card-tag">Mindset</p>
                         <h4>Product-oriented</h4>
-                        <p>디지털콘텐츠학부에서 사용자 경험을 공부하다 컴퓨터공학부로 전과했습니다. 기능을 만들기 전에 기획 의도와 사용자 흐름을 먼저 이해하고, 실제로 써 봤을 때 어색한 곳이 없는지까지 확인합니다.</p>
+                        <p>디지털콘텐츠학부와 컴퓨터공학을 함께 공부하며 사용자 경험과 기술적 구현을 바라보는 시야를 넓혀왔습니다. 기획 의도와 사용자의 흐름을 이해하고 이를 실제 서비스에 자연스럽게 반영하는 것을 중요하게 생각합니다.</p>
                     </article>
                     <article class="hk-card reveal">
                         <p class="hk-card-tag">Approach</p>
                         <h4>Problem Solving &amp; Validation</h4>
-                        <p>AI 모델 경량화와 데이터 분석 대회에서 가설을 세우고, 측정하고, 개선하는 과정을 반복했습니다. 문제가 생기면 원인부터 확인하고 근거를 갖고 판단합니다.</p>
+                        <p>AI 모델 경량화와 데이터 분석 프로젝트를 통해 가설 설정, 실험, 성능 평가 및 개선을 반복해왔습니다. 문제의 원인을 분석하고 객관적인 근거를 바탕으로 해결 방향을 찾는 개발 방식을 중요하게 생각합니다.</p>
                     </article>
                 </div>
 
@@ -1567,7 +1569,7 @@
                 <div class="hk-leader reveal">
                     <div class="hk-leader-head">
                         <p class="hk-block-label"><span>03</span>UMC 11th PE Mobile Study Leader</p>
-                        <p class="hk-leader-lead">모바일 풀스택을 함께 배우는 자리에서 스터디 리더를 맡고 있습니다. 저 역시 배우는 사람이기에, 먼저 공부하고 이해한 것을 함께 나누며 모두가 끝까지 따라올 수 있도록 책임감을 갖고 스터디를 이끌고 있습니다.</p>
+                        <p class="hk-leader-lead">UMC 11기 PE Mobile 스터디 리더로 활동하며 새로운 기술을 주도적으로 학습하고, 학습한 내용을 스터디원들과 공유하고 있습니다. 서로의 이해와 성장을 돕고 함께 개발 역량을 높일 수 있는 스터디를 운영하고자 노력합니다.</p>
                     </div>
                     <ol class="hk-path" aria-label="백엔드에서 모바일 풀스택으로">
                         <li><b>2026.03 – 08</b><span>UMC 10기 Spring Boot Part</span><em>백엔드 기초</em></li>
@@ -1576,8 +1578,8 @@
                     </ol>
                     <div class="hk-leader-points">
                         <div><strong>주도적인 학습</strong><p>새로운 기술을 능동적으로 탐구하고 학습하며 개발 역량을 꾸준히 확장합니다.</p></div>
-                        <div><strong>적극적인 기술 공유</strong><p>웹프로그래밍 실습 강의 경험을 바탕으로, 복잡한 기술 개념을 이해하기 쉽게 정리하고 팀원들과 공유합니다.</p></div>
-                        <div><strong>함께 성장하는 협업</strong><p>팀원들과 적극적으로 소통하고 서로 부족한 부분을 채워가며, 공동의 목표를 책임감 있게 완성합니다.</p></div>
+                        <div><strong>적극적인 기술 공유</strong><p>웹프로그래밍 실습 강의 경험을 바탕으로 기술 개념을 이해하기 쉽게 정리하고 공유합니다.</p></div>
+                        <div><strong>함께 성장하는 협업</strong><p>서로의 학습 과정과 어려움을 공유하고, 부족한 부분을 함께 해결하며 성장합니다.</p></div>
                     </div>
                 </div>
 
@@ -1587,32 +1589,32 @@
                 </div>
                 <ul class="hk-bring">
                     <li class="reveal">
-                        <strong>화면과 서버 사이를 잇는 팀원</strong>
-                        <p>프론트엔드와 백엔드 사이의 데이터 흐름을 이해하고, 양쪽 입장에서 이야기할 수 있습니다.</p>
-                        <span>풀스택 개발자 · 연동 경험</span>
+                        <strong>서비스 전체 흐름을 이해하는 팀원</strong>
+                        <p>프론트엔드와 백엔드 사이의 데이터 흐름을 이해하고, 사용자 경험과 기술적 구현을 함께 고려합니다.</p>
+                        <span>PE Mobile · API 연동 경험</span>
                     </li>
                     <li class="reveal">
-                        <strong>먼저 이야기하는 팀원</strong>
-                        <p>기획 의도가 궁금하거나 구현이 어려운 부분은 혼자 판단하지 않고, 대안과 함께 빨리 공유합니다.</p>
-                        <span>다수의 팀 프로젝트 · PR 협업</span>
+                        <strong>적극적으로 소통하는 팀원</strong>
+                        <p>기획 의도와 요구사항을 명확하게 이해하고, 구현 과정에서 발생하는 문제와 제약을 팀원들과 적극적으로 공유합니다.</p>
+                        <span>팀 프로젝트 · PR 기반 협업</span>
                     </li>
                     <li class="reveal">
-                        <strong>배워서 해결하는 팀원</strong>
-                        <p>익숙하지 않은 기술도 직접 찾아 배우고, 다른 사람에게 설명할 수 있을 만큼 이해하려고 합니다.</p>
+                        <strong>주도적으로 문제를 해결하는 팀원</strong>
+                        <p>익숙하지 않은 기술도 스스로 학습하며, 문제의 원인을 파악하고 해결 과정에서 얻은 지식을 팀원들과 공유합니다.</p>
                         <span>웹프로그래밍 실습 조교 · PE 스터디 리더</span>
                     </li>
                     <li class="reveal">
                         <strong>끝까지 책임지는 팀원</strong>
-                        <p>맡은 기능은 구현에서 멈추지 않고 연동, 검증, 실제 사용 흐름까지 확인합니다.</p>
-                        <span>여기도 · QA와 런칭 고도화</span>
+                        <p>맡은 기능의 구현에 그치지 않고 연동, 테스트, 오류 대응까지 확인하며 서비스의 완성도를 높이기 위해 노력합니다.</p>
+                        <span>여기도 · API 연동 및 QA</span>
                     </li>
                 </ul>
 
                 <!-- Closing -->
                 <div class="hk-closing reveal">
                     <p class="hk-closing-main">
-                        백엔드에서 쌓은 경험과 UMC 11기에서 넓혀 가고 있는 모바일 풀스택 역량으로, 한 끼 뚝딱이 실제 동네에서 쓰이는 서비스가 되는 과정에 함께하고 싶습니다.
-                        기획부터 구현까지 흐름 전체를 팀과 같이 고민하고, 맡은 역할은 끝까지 책임지겠습니다.
+                        지금까지 쌓아온 백엔드 개발 경험과 모바일 풀스택 역량을 바탕으로, 한 끼 뚝딱이 실제 사용자의 일상에 가치를 전달하는 서비스가 될 수 있도록 함께하고 싶습니다.
+                        기획부터 구현까지 서비스의 전체적인 흐름을 고민하고, 팀원들과 적극적으로 소통하며 맡은 역할을 책임감 있게 수행하겠습니다.
                     </p>
                 </div>
             </div>
